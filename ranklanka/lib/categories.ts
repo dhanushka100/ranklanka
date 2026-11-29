@@ -1,0 +1,2 @@
+export const categories=[['youtube','YouTube'],['tiktok','TikTok'],['facebook','Facebook'],['instagram','Instagram'],['gaming','Gaming'],['celebrities','Celebrities'],['music','Singers & Music'],['sports','Sports'],['websites','Websites'],['universities','Universities'],['schools','Schools'],['companies','Companies'],['hotels','Hotels'],['restaurants','Restaurants'],['apps','Apps']] as const;
+export const categoryHref=(id:string)=>id==='youtube'||id==='websites'?'/'+id:'/rankings/'+id;

@@ -1,0 +1,1 @@
+export const metadata={title:'Account',robots:{index:false}};export default function Page(){return <section className="glass"><h1>Account</h1><p>Public browsing is available without login. Account authentication is not enabled yet.</p></section>}

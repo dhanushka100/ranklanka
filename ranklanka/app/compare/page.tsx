@@ -1,0 +1,1 @@
+import {creators} from '../../lib/youtube';import {Compare} from './ui';export const metadata={title:'Compare YouTube creators',robots:{index:false}};export default async function Page(){return <><h1>Compare creators</h1><Compare rows={(await creators()).rows}/></>}

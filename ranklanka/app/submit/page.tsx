@@ -1,0 +1,1 @@
+import {categories} from '../../lib/categories';import {Submission} from './ui';export const metadata={title:'Suggest a listing',robots:{index:false}};export default function Page(){return <><h1>Suggest a listing</h1><Submission categories={categories.map(([id,name])=>({id,name}))}/></>}
