@@ -1,0 +1,1 @@
+import {Leaderboard} from '../ui';import {provider} from '../../lib/data';export const metadata={title:'Website rankings'};export default function Page(){return <><h1>Website rankings</h1><Leaderboard rows={provider.list()}/></>}
