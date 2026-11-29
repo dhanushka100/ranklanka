@@ -1,0 +1,3 @@
+ 'use client';
+import {useState} from 'react';
+export function Share({id,name}:{id:string;name:string}){const [message,setMessage]=useState('');const url=()=>window.location.origin+'/youtube/'+id;return <div className="filters"><button onClick={()=>window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url()),'_blank','noopener,noreferrer')}>Facebook</button><button onClick={()=>window.open('https://wa.me/?text='+encodeURIComponent(name+' | RankLanka '+url()),'_blank','noopener,noreferrer')}>WhatsApp</button><button onClick={async()=>{try{await navigator.clipboard.writeText(url());setMessage('Link copied');}catch{setMessage('Could not copy link');}}}>Copy link</button><span role="status">{message}</span></div>}

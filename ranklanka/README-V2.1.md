@@ -1,0 +1,2 @@
+# RankLanka V2.1 patch
+Upload the ranklanka folder at repository root, merging existing files. Do not delete public verification files or environment variables. Based on V2 foundation ZIP, not inspected live repository. Existing comparison route is linked. Categories are heuristic and intentionally noindex until reviewed. Statistics cache remains one hour; no scheduled background job or historical growth tracking. Sharing uses links, not generated PNG cards. Top 100 means up to 100 available channels. Build locally with npm install and npm run build; build not verified here.
