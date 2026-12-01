@@ -1,0 +1,93 @@
+# RankLanka — activate historical data and moderation safety
+
+The application contains the code for storing YouTube statistics, reading a limited public
+history and limiting submissions. **The database upgrade and environment secrets are NOT
+automatically installed by merging GitHub changes.** These steps must be completed
+by the owner in the existing Vercel and Supabase projects.
+
+## 1. Confirm existing services
+
+Keep `YOUTUBE_API_KEY`, `YOUTUBE_CHANNEL_IDS`, `CRON_SECRET`,
+`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` set
+correctly in Vercel Production. The public Supabase anon key is intentionally
+limited by Row Level Security. The service-role key must never use a
+`NEXT_PUBLIC_` prefix or appear in GitHub, Actions logs, frontend code or chats.
+
+## 2. Add the server-only database credential
+
+In Vercel > Project > Settings > Environment Variables, add
+`SUPABASE_SERVICE_ROLE_KEY` from your OWN Supabase project's API settings
+to **Production only**. The app only reads this key on the server.
+Use the current active key available in that project; do not paste it into a conversation.
+
+This enables the authorized `/api/refresh` cron route to save public
+YouTube subscriber, total-view and video-count snapshots, provided the SQL
+table exists. The daily cron is configured in `vercel.json`
+at **02:00 UTC (07:30 Sri Lanka time)**. A snapshot is stored only on a
+successful fetch, using the UTC calendar date. Nothing is backfilled or
+fabricated. One row per channel per UTC date is updated when a cron runs twice.
+The creator page shows up to the 30 most recently recorded dates.
+
+## 3. Apply the Supabase upgrade
+
+In your own Supabase SQL Editor, review and run
+[`supabase-upgrade.sql`](./supabase-upgrade.sql).
+
+This script:
+- creates `youtube_channel_snapshots` with public read-only RLS for
+  factual YouTube statistics;
+- creates a private `submission_attempts` counter;
+- creates a `service_role`-only `submit_limited_listing` function with an
+  atomic maximum of three requests per hashed IP per UTC day;
+- revokes direct public `INSERT` privileges on `listings` so visitors
+  cannot bypass the application's rate limiting by calling Supabase directly.
+
+**Important:** The last step disables the old anonymous direct-POST form. Complete
+step 4 immediately afterwards, and verify the current `listings` table exists.
+This upgrade is for the original schema in `supabase.sql`. Do not run it
+against an unrelated database.
+
+## 4. Enable protected form handling
+
+In Vercel Production environment variables, set
+`SUBMISSION_RATE_LIMIT_ENABLED=true` and redeploy the latest `main`.
+The server then uses the private SQL function rather than public table inserts.
+
+If the database upgrade or key is missing, protected submission requests
+fail closed with a service-unavailable message; they do not silently bypass
+the rate limit. The basic honeypot and input validation remain in place.
+
+This is a baseline abuse limit, not a full bot defense. Proxy headers may be
+spoofed in some environments, mobile carriers share IPs, and botnets rotate
+addresses. Monitor your database and use your hosting provider's abuse controls
+when necessary. The application stores only an HMAC-based token, not raw IPs.
+
+## 5. Moderate submitted listings
+
+Open the authenticated Supabase Dashboard > Table Editor > `public.listings`.
+Submitted rows remain `approved=false`. Verify the official URL and evidence
+before changing a record to `approved=true`. Public directory pages read
+only approved rows. Do not expose private submissions or a service-role key
+through a public admin UI.
+
+## 6. Verify operation
+
+1. Visit the YouTube leaderboard. If counts are absent, verify the YouTube
+   API key and quotas in your own console.
+2. After the scheduled authorized refresh, check Supabase Table Editor for
+   `youtube_channel_snapshots`. The creator profile will show recorded values
+   once they exist and the public read policy is active.
+3. Test one public submission, then review the pending row in Supabase.
+4. Test repeated submissions cautiously on a staging deployment; the server
+   should return HTTP 429 after the three-request daily quota.
+5. Inspect Vercel logs for nonsecret errors and GitHub Actions build results.
+
+## What is not represented as complete
+
+- No automatic user login or web-based admin authentication has been enabled.
+  Moderation is through Supabase's own authenticated dashboard.
+- No historical YouTube data exists before first successful snapshot collection.
+- No nationwide YouTube creator census, verified website traffic metrics or
+  automated article fact-checking exists.
+- No script can configure Vercel secrets or execute SQL in your Supabase project
+  just because it has access to the GitHub repository.
