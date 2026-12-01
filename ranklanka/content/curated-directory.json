@@ -37,6 +37,69 @@
         "description": "Education-related TikTok profile shared through Ceylon Open Campus's linked account hub; a reference link, not a popularity or accreditation assessment.",
         "sourceUrl": "https://linktr.ee/coccampus",
         "topic": "Education"
+      },
+      {
+        "name": "Tutee.lk",
+        "url": "https://www.tiktok.com/@tuteelk",
+        "description": "Tutee.lk publishes this social account on its own contact page. Follow the source link to cross-check the current profile; no follower metric is supplied.",
+        "sourceUrl": "https://tutee.lk/contact",
+        "topic": "Education"
+      },
+      {
+        "name": "Sinhala Panthi (සිංහලෙන් ම සිංහල)",
+        "url": "https://www.tiktok.com/@sinhalenmasinhala",
+        "description": "Sri Lankan Sinhala-language learning page that publishes its social links alongside class information. A learning-profile reference, not a quality or popularity ranking.",
+        "sourceUrl": "https://sinhalaonlineclass.lk/",
+        "topic": "Education"
+      },
+      {
+        "name": "Jifry Issadeen",
+        "url": "https://www.tiktok.com/@jifryissadeen",
+        "description": "Public educator and Excel training presenter whose social handles appear on a LearnNow course page. Check the source and platform for current information.",
+        "sourceUrl": "https://learnnow.lk/microsoft-excel-3-day-corporate-training-program/",
+        "topic": "Education"
+      },
+      {
+        "name": "The Tree House International",
+        "url": "https://www.tiktok.com/@treehouseinternational",
+        "description": "Social profiles linked from The Tree House International's public account hub for its Sri Lankan education services. Listings do not establish independent accreditation.",
+        "sourceUrl": "https://linktr.ee/thetreehouseinternational",
+        "topic": "Education"
+      },
+      {
+        "name": "Desawana Music",
+        "url": "https://www.tiktok.com/@desawanamusic",
+        "description": "Music publisher social links published in Desawana Music's own YouTube video descriptions. Links are provided for finding its content, not measuring music popularity.",
+        "sourceUrl": "https://www.youtube.com/channel/UCVwbUjoiTUXxeVjsxW9Kwng",
+        "topic": "Creators & entertainment"
+      },
+      {
+        "name": "Lesi Life (ලේසි ලයිෆ්)",
+        "url": "https://www.tiktok.com/@lesi_life",
+        "description": "Social accounts linked on Lesi Life's Sri Lankan digital-content and advertising website. RankLanka does not independently verify its audience or marketing claims.",
+        "sourceUrl": "https://lesi.life/",
+        "topic": "Business & brands"
+      },
+      {
+        "name": "Scrunchies by Me",
+        "url": "https://www.tiktok.com/@scrunchiesbyme.lk",
+        "description": "Sri Lankan small-business profile linked from the brand's contact page. The listing is an account reference, without endorsement or unverified popularity numbers.",
+        "sourceUrl": "https://scrunchiesbyme.lk/contact-us/",
+        "topic": "Business & brands"
+      },
+      {
+        "name": "Thikini",
+        "url": "https://www.tiktok.com/@thiki_24",
+        "description": "Public creator social links listed by the third-party Sri Lankan model directory Catwa. This does not independently confirm the accounts' current ownership or platform status.",
+        "sourceUrl": "https://catwa.lk/model/thiki_z",
+        "topic": "Creators & entertainment"
+      },
+      {
+        "name": "Anutthara Wickramarachchi",
+        "url": "https://www.tiktok.com/@anu_dvi",
+        "description": "Public social profiles referenced by Anutthara Wickramarachchi's Catwa model listing. Check the live accounts; inclusion does not imply endorsement or verified followers.",
+        "sourceUrl": "https://www.catwa.lk/model/anu_dvi",
+        "topic": "Creators & entertainment"
       }
     ],
     "facebook": [
@@ -74,6 +137,69 @@
         "description": "Facebook page referenced from Sri Lanka's Department of Agriculture website for agricultural information and public updates.",
         "sourceUrl": "https://doa.gov.lk/naicc-services-ict-programs-social-media-si/",
         "topic": "Government"
+      },
+      {
+        "name": "Tutee.lk",
+        "url": "https://www.facebook.com/tuteelk",
+        "description": "Tutee.lk publishes this social account on its own contact page. Follow the source link to cross-check the current profile; no follower metric is supplied.",
+        "sourceUrl": "https://tutee.lk/contact",
+        "topic": "Education"
+      },
+      {
+        "name": "Sinhala Panthi (සිංහලෙන් ම සිංහල)",
+        "url": "https://www.facebook.com/sinhalenmasinhalaonlineclass",
+        "description": "Sri Lankan Sinhala-language learning page that publishes its social links alongside class information. A learning-profile reference, not a quality or popularity ranking.",
+        "sourceUrl": "https://sinhalaonlineclass.lk/",
+        "topic": "Education"
+      },
+      {
+        "name": "Jifry Issadeen",
+        "url": "https://www.facebook.com/jifryissadeenlive",
+        "description": "Public educator and Excel training presenter whose social handles appear on a LearnNow course page. Check the source and platform for current information.",
+        "sourceUrl": "https://learnnow.lk/microsoft-excel-3-day-corporate-training-program/",
+        "topic": "Education"
+      },
+      {
+        "name": "The Tree House International",
+        "url": "https://www.facebook.com/thetreehouseinternational",
+        "description": "Social profiles linked from The Tree House International's public account hub for its Sri Lankan education services. Listings do not establish independent accreditation.",
+        "sourceUrl": "https://linktr.ee/thetreehouseinternational",
+        "topic": "Education"
+      },
+      {
+        "name": "Desawana Music",
+        "url": "https://www.facebook.com/DesawanaMusic",
+        "description": "Music publisher social links published in Desawana Music's own YouTube video descriptions. Links are provided for finding its content, not measuring music popularity.",
+        "sourceUrl": "https://www.youtube.com/channel/UCVwbUjoiTUXxeVjsxW9Kwng",
+        "topic": "Creators & entertainment"
+      },
+      {
+        "name": "Lesi Life (ලේසි ලයිෆ්)",
+        "url": "https://www.facebook.com/LesiLife/",
+        "description": "Social accounts linked on Lesi Life's Sri Lankan digital-content and advertising website. RankLanka does not independently verify its audience or marketing claims.",
+        "sourceUrl": "https://lesi.life/",
+        "topic": "Business & brands"
+      },
+      {
+        "name": "Scrunchies by Me",
+        "url": "https://www.facebook.com/scrunchiesbyme.lk",
+        "description": "Sri Lankan small-business profile linked from the brand's contact page. The listing is an account reference, without endorsement or unverified popularity numbers.",
+        "sourceUrl": "https://scrunchiesbyme.lk/contact-us/",
+        "topic": "Business & brands"
+      },
+      {
+        "name": "Thikini",
+        "url": "https://www.facebook.com/ThikiniSudhara",
+        "description": "Public creator social links listed by the third-party Sri Lankan model directory Catwa. This does not independently confirm the accounts' current ownership or platform status.",
+        "sourceUrl": "https://catwa.lk/model/thiki_z",
+        "topic": "Creators & entertainment"
+      },
+      {
+        "name": "Anutthara Wickramarachchi",
+        "url": "https://www.facebook.com/AnuttharaWickramarachchi",
+        "description": "Public social profiles referenced by Anutthara Wickramarachchi's Catwa model listing. Check the live accounts; inclusion does not imply endorsement or verified followers.",
+        "sourceUrl": "https://www.catwa.lk/model/anu_dvi",
+        "topic": "Creators & entertainment"
       }
     ],
     "instagram": [
