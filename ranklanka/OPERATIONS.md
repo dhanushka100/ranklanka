@@ -163,3 +163,69 @@ through a public admin UI.
 ## Manually approved YouTube submissions and discovery
 
 An approved public YouTube listing can now be added to the creator index after its source URL is parsed and checked with the official YouTube Data API. Only supported channel URLs are accepted (`youtube.com/channel/UC…`, `youtube.com/@handle`, or `youtube.com/user/name`). Video, Shorts, livestream and unresolvable legacy `/c/name` URLs are not channel IDs. Never approve an unrelated account simply to boost the ranking. Editor approval and a successful public API lookup are required; this is not a national census or an identity guarantee. To protect API quota and server latency, only the first 25 approved YouTube listing URLs are considered by the automatic discovery path, while no more than 250 total channels enter the cached index. The public API lookups are cached for up to 24 hours for handle/username discovery and one hour for statistics.
+
+## Cached YouTube catalog and durable SEO URLs (December 2026)
+
+The file `supabase-youtube-catalog.sql` creates a public-read-only table,
+`public.youtube_channel_catalog`, with Row Level Security. Public viewers
+may **read** the already verified YouTube channel metadata and counts, but
+only the existing privileged server key may write.
+
+Apply this SQL migration to RankLanka's **existing dedicated Supabase
+project** before deploying the catalog-aware application version. This does
+not create an alternative project or change any secret values.
+
+After deployment:
+
+1. Regular traffic, Googlebot, ranking pages and the sitemap refresh known
+   channel IDs using `channels.list` only. They do not execute `search.list`.
+2. The existing authenticated daily `/api/refresh` job performs discovery,
+   fetches source data and writes **both** a verified channel catalog and daily
+   snapshots. A successful job response includes `catalog.state="saved"`
+   and `history.state="saved"`; a partial failure returns HTTP 503.
+3. A catalog entry records `last_seen_at`, the last genuine YouTube API
+   measurement. If the API is unavailable, the site may show that source-based
+   count with a **cached and last-verified** label, for at most 30 days.
+   A cached count is **never** written as today's snapshot or silently
+   described as current.
+4. A failed API request cannot immediately erase the discovered creator
+   IDs from the sitemap because the recent verified catalog preserves them.
+   The catalog starts empty: it cannot recreate past channels from thin air.
+   The first successful scheduled discovery must populate it.
+5. The catalog table has no public INSERT/UPDATE/DELETE permissions.
+   Keep `SUPABASE_SERVICE_ROLE_KEY` server-only, and verify RLS and
+   the public read policy before enabling the cron writer.
+6. This system does not guarantee that all channel IDs remain valid or
+   that all Sri Lankan channels are discoverable. Do not add unverified
+   suggestions directly to the catalog or present a source ranking as a
+   nationwide census.
+
+The job may still be unable to discover more than a few channels if the
+YouTube Data API key has exhausted quota, lost access, or if the results lack
+required Sri Lanka provenance. Look for the **HTTP status and error reason**
+in recent server logs and examine the Google Cloud YouTube API quota without
+publishing an API key. Searches are intentionally isolated to daily cron.
+
+### Verify new catalog
+
+```sql
+select count(*) as cached_channels, max(last_seen_at) as latest_live_read
+from public.youtube_channel_catalog;
+
+select captured_on, count(*) as actual_daily_readings
+from public.youtube_channel_snapshots
+group by captured_on
+order by captured_on desc
+limit 7;
+
+select relrowsecurity from pg_class
+where oid='public.youtube_channel_catalog'::regclass;
+
+select has_table_privilege('anon','public.youtube_channel_catalog','SELECT') as public_can_read,
+       has_table_privilege('anon','public.youtube_channel_catalog','INSERT') as public_can_insert;
+```
+
+The expected public INSERT privilege is false. The catalog contains only
+data stored after a successful scheduled API refresh; no backfill is attempted.
+
+---
