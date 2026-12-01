@@ -38,6 +38,8 @@ export default async function Page({params}:Props){
   const {rows,status}=await creators();
   const creator=rows.find(x=>x.id===id)??await creatorById(id);
   if(!creator)notFound();
+  const related=rows.filter(row=>row.id!==creator.id&&
+    row.category===creator.category&&row.category!=='Unclassified').slice(0,4);
   const history=await channelHistory(creator.id);
   const first=history.find(x=>x.subscriber_count!==null);
   const latest=[...history].reverse().find(x=>x.subscriber_count!==null);
@@ -96,6 +98,17 @@ export default async function Page({params}:Props){
     <section className="glass">
       <h2>About this channel</h2>
       <p>{creator.description||'The channel has not provided a public description in the available API data.'}</p>
+      <p>Statistics are supplied by YouTube and may be rounded or delayed. The subscriber count is not a measure of recent engagement, and an automatically inferred category is not a verified description of a creator's work.</p>
+      <p><Link href="/blog/comparing-sri-lankan-youtube-channels">How to compare Sri Lankan YouTube channels →</Link> · <Link href="/compare">Compare tracked creators →</Link></p>
     </section>
+    {related.length>0&&<section className="glass">
+      <h2>Discover other channels in the estimated {creator.category} topic</h2>
+      <p>These channels are linked because RankLanka's keyword classifier assigned them the same estimated topic, not because their creators are affiliated or equally popular.</p>
+      <ul>{related.map(row=><li key={row.id}>
+        <Link href={'/youtube/'+row.id}>{row.name}</Link>
+        {' — '}{row.subscribers===null?'Subscriber figure unavailable':row.subscribers.toLocaleString('en-LK')+' public subscribers'}
+      </li>)}</ul>
+      <p><Link href="/youtube">Browse the full Sri Lankan YouTube index →</Link></p>
+    </section>}
   </>;
 }
