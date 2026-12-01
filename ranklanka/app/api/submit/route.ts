@@ -1,6 +1,7 @@
 import {isIP} from 'node:net';
 import {createHmac} from 'node:crypto';
 import {categories} from '../../../lib/categories';
+import {supabaseApiHeaders} from '../../../lib/supabase-headers';
 
 function isPublicHttpsUrl(raw:string):boolean {
   try {
@@ -45,7 +46,7 @@ export async function POST(req:Request){
       const endpoint=new URL('/rest/v1/rpc/submit_limited_listing',base);
       const result=await fetch(endpoint,{
         method:'POST',
-        headers:{apikey:privilegedKey,Authorization:'Bearer '+privilegedKey,'Content-Type':'application/json'},
+        headers:{...supabaseApiHeaders(privilegedKey),'Content-Type':'application/json'},
         body:JSON.stringify({
           p_token_hash:token,p_name:listing.name,p_category:listing.category,
           p_url:listing.url,p_description:listing.description
@@ -67,7 +68,7 @@ export async function POST(req:Request){
       const url=new URL('/rest/v1/listings',base);
       const response=await fetch(url,{
         method:'POST',
-        headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
+        headers:{...supabaseApiHeaders(key),'Content-Type':'application/json'},
         body:JSON.stringify(listing),
         signal:AbortSignal.timeout(8000)
       });
