@@ -46,7 +46,7 @@ async function approvedChannelIds(key:string):Promise<{ids:string[];incomplete:b
   let incomplete=false;
   const found=await Promise.all(names.map(async ({kind,value})=>{
     try{
-      const params=kind==='handle'?{forHandle:value}:{forUsername:value};
+      const params:Record<string,string>=kind==='handle'?{forHandle:value}:{forUsername:value};
       const data=await request('channels',{part:'id',...params},key,86400);
       const id=data.items?.[0]?.id;
       return typeof id==='string'&&valid(id)?id:null;
