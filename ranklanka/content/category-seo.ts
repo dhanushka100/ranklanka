@@ -191,7 +191,7 @@ export const categorySeo:Record<string,CategorySeoGuide>={
     ]
   },
   "restaurants": {
-    "title": "Restaurants in Sri Lanka — Official Restaurant Sites",
+    "title": "Restaurants in Sri Lanka — Official Sites",
     "description": "Discover selected Sri Lankan restaurants through their official sites for menus, locations and contact information.",
     "intro": "This directory points to selected restaurants in Sri Lanka with links to their own information pages. It is a starting point for checking cuisine, location and contact details rather than a crowd-sourced review platform.",
     "how": "Use the restaurant's website or its current published channels to confirm opening hours, menu details, dietary options and whether advance reservations are accepted. Availability can vary by day.",
