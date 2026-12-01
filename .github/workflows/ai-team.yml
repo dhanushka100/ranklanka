@@ -118,10 +118,13 @@ jobs:
               ):
                   continue
 
-              content = path.read_text(
+              full_content = path.read_text(
                   encoding="utf-8",
                   errors="ignore"
-              )[:4000]
+              )
+              content = full_content[:4000]
+              if len(full_content) > 4000:
+                  content += "\n[EXCERPT TRUNCATED: not end of file]"
 
               context += (
                   "\nFILE: " + str(path)
@@ -144,6 +147,8 @@ jobs:
           Never invent traffic or subscriber statistics.
           Do not claim to have executed proposed changes.
           Clearly distinguish findings from suggestions.
+          Excerpts may be truncated; never infer syntax errors from excerpt boundaries.
+          Do not infer missing features from omitted files.
           """
 
           agents = {

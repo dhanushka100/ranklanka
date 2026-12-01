@@ -4,7 +4,7 @@ const valid=(id:string)=>/^UC[\w-]{22}$/.test(id);
 const queries=['Sri Lanka YouTuber','Sinhala comedy','Sri Lanka gaming','Sri Lanka cooking','Sri Lanka travel vlog','Sinhala technology','Sri Lanka Tamil vlog','Sri Lanka music'];
 async function request(path:string,params:Record<string,string>,key:string,seconds:number){
  const url=new URL(`https://www.googleapis.com/youtube/v3/${path}`);url.search=new URLSearchParams({...params,key}).toString();
- const response=await fetch(url,{next:{revalidate:seconds}});if(!response.ok)throw new Error('YouTube request failed');return await response.json();
+ const response=await fetch(url,{next:{revalidate:seconds},signal:AbortSignal.timeout(8000)});if(!response.ok)throw new Error('YouTube request failed');return await response.json();
 }
 export async function creators():Promise<{rows:Creator[];status:string}>{
  const key=process.env.YOUTUBE_API_KEY;const seeds=[...new Set((process.env.YOUTUBE_CHANNEL_IDS||'').split(',').map(x=>x.trim()).filter(valid))];
