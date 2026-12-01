@@ -56,7 +56,17 @@ jobs:
           git -c user.name=ranklanka-ai -c user.email=ranklanka-ai@users.noreply.github.com commit -m "AI improvement proposal"
           gh auth setup-git
           git push origin "$branch"
-          gh pr create --base main --head "$branch" --title "AI improvement proposal ${GITHUB_RUN_ID}" --body "Review the proposed patch. This PR contains inert proposal files only; no generated application code has been applied."
+          if gh pr create --base main --head "$branch" --title "AI improvement proposal ${GITHUB_RUN_ID}" --body "Review the proposed patch. This PR contains inert proposal files only; no generated application code has been applied."; then
+            echo "AI proposal PR opened successfully." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::GitHub repository Actions settings prohibit PR creation. Proposal branch and artifact were saved."
+            {
+              echo "### AI proposal saved; PR permission blocked"
+              echo "GitHub Actions cannot create pull requests until repository Settings > Actions > General > Workflow permissions > Allow GitHub Actions to create and approve pull requests is enabled."
+              echo "Create PR manually: https://github.com/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1"
+              echo "The proposal branch exists, and the patch will be uploaded as an artifact."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: ai-developer-proposal
