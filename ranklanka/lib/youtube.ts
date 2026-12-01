@@ -2,6 +2,7 @@ import {classify} from './creator-categories';
 import {verifiedListings} from './listings';
 import {parseYouTubeProfile} from './youtube-profile-url';
 import {cachedCreators} from './youtube-catalog';
+import observedCandidates from '../content/previously-observed-channel-ids.json';
 
 export type Creator={
   id:string;name:string;photo:string;category:string;
@@ -109,7 +110,12 @@ export async function creators(options:{discover?:boolean}={}):Promise<{rows:Cre
   // Every cached channel was previously selected from valid seed IDs,
   // editor-approved profiles or channel metadata explicitly declaring LK.
   const trusted=new Set([...seeds,...approved.ids,...cached.map(row=>row.id)]);
-  const candidates=new Set<string>();
+  // A former RankLanka profile URL is only a hint. The official API must
+  // still confirm that the channel declares Sri Lanka in its public metadata
+  // unless it is separately seeded or editor-approved. No metrics are seeded.
+  const candidates=new Set<string>(
+    observedCandidates.channelIds.filter(id=>valid(id))
+  );
   let incomplete=approved.incomplete;
 
   if(options.discover){
@@ -157,7 +163,7 @@ export async function creators(options:{discover?:boolean}={}):Promise<{rows:Cre
   return {
     rows:rows.sort((a,b)=>(b.subscribers??-1)-(a.subscribers??-1)||a.id.localeCompare(b.id)),
     status:'YouTube Data API · verified tracked sample; search discovery only in daily cron, '+
-      'statistics cached for up to one hour. Not a nationwide census.'+
+      'statistics cached for up to one hour. Previously observed URLs are rechecked against official Sri Lanka channel metadata. Not a nationwide census.'+
       (staleCount?' '+staleCount+' channel(s) show older last-verified statistics (clearly marked).':'')+
       (incomplete?' Some lookups failed; results may be incomplete.':'')
   };
