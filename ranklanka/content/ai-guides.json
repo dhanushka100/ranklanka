@@ -17,6 +17,20 @@
           "A channel's publicly available view and video totals can provide additional context, but neither metric is a substitute for a missing subscriber total.",
           "Use the official channel link to check the creator's current public presence. RankLanka's automated index may be incomplete or temporarily unavailable."
         ]
+      },
+      {
+        "heading": "Missing counts have several possible causes",
+        "paragraphs": [
+          "A count can be missing because YouTube did not return the statistic, because a channel hides it, or because the request failed. Visitors cannot infer the precise cause from a blank field alone. RankLanka uses an unavailable label rather than assigning zero or a fabricated numeric rank.",
+          "For comparison, open the original YouTube channel profile and check what the creator currently makes public. If two channels both lack a subscriber figure, ranking them by that metric would be misleading. Their view totals or video counts cannot be used to reconstruct a missing subscriber number."
+        ]
+      },
+      {
+        "heading": "Use rank and growth information carefully",
+        "paragraphs": [
+          "Subscriber rank on the main list describes only channels in RankLanka's discovered index whose subscriber totals are publicly available. A missing figure makes a channel unranked, but it may still be part of the directory. A missing channel does not imply small subscriber numbers or that it has stopped publishing.",
+          "Growth cannot be determined from a single current snapshot. RankLanka's daily history, when recorded successfully, compares legitimate totals on recorded UTC dates. If a date or value is missing, no trend should be invented. This keeps public rankings useful without suggesting more measurement precision than the source supports."
+        ]
       }
     ]
   },
@@ -37,6 +51,20 @@
         "paragraphs": [
           "The index is an evolving collection, not a complete list of every Sri Lankan YouTube creator. A missing channel must not be described as unpopular or ineligible.",
           "Categories are estimated using the channel title and description. Visitors should verify a creator's actual topics through the official channel before relying on a category label."
+        ]
+      },
+      {
+        "heading": "Why verified suggestions matter",
+        "paragraphs": [
+          "An owner or visitor can suggest a public channel profile for editorial review, but that submission does not immediately place the channel in the rankings. The source should be a channel URL or official handle, not an individual video or livestream. A review helps distinguish genuine creator accounts from unrelated or misleading links.",
+          "An approved profile may be resolved to an official channel ID through the YouTube Data API. Discovery still depends on API availability, caching and a limited channel quota; approval does not establish that a creator has a particular national rank."
+        ]
+      },
+      {
+        "heading": "What a topic label means",
+        "paragraphs": [
+          "RankLanka looks for words in channel names and descriptions, such as gaming, recipes, technology or music, to provide optional topic navigation. It is a rough classification system. A creator may produce different kinds of videos or change topics over time, and a name with more than one possible category can remain unclassified.",
+          "If a topic page lists a small number of channels, it should not present itself as a national top 10. Only categories with sufficient discovered coverage are made available to search indexing. Visitors should follow the official YouTube links and judge the relevance of a channel for themselves."
         ]
       }
     ]
