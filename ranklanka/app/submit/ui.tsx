@@ -52,7 +52,7 @@ export function Submission({
     {category==='youtube'&&<p className="table-notice">
       YouTube: please submit the <strong>channel profile URL</strong> (for example,
       <code> youtube.com/@creator</code> or <code>youtube.com/channel/UC…</code>),
-      not an individual video, Shorts or livestream link.
+      not an individual video, Shorts or livestream link. Legacy /c/ custom URLs are unsupported; use a channel ID or @handle.
     </p>}
     <label>Evidence / description
       <textarea name="description" required minLength={10} maxLength={1000}
