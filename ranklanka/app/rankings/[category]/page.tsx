@@ -62,7 +62,7 @@ export default async function Page({params}:Props){
     {social&&<section className="glass">
       <h2>Explore Sri Lankan {label.toLowerCase()} profiles by topic</h2>
       <p>This directory currently has {references.length} editorially sourced account links. Use the topic filter below for news and media, education, tourism, entertainment, businesses and public organisations. Topics describe the account's published area of activity; they are not follower-based ranks or platform verification badges.</p>
-      <p>Account usernames, ownership and availability may change. Every editorial entry includes a cross-check link where the account was referenced. A community suggestion is separately labeled and appears only after review.</p>
+      <p>Account usernames, ownership and availability may change. Every editorial entry includes a published cross-check link, which may be the source's own website, its content channel or a third-party public profile directory. These links are evidence of the published reference, not independent proof of current ownership. A community suggestion is separately labeled and appears only after review.</p>
       <p><Link href={'/rankings/'+otherSocial}>Explore the Sri Lankan {otherSocial==='facebook'?'Facebook':'TikTok'} directory →</Link> · <Link href="/youtube">Public YouTube subscriber statistics →</Link></p>
     </section>}
     <section className="glass">
