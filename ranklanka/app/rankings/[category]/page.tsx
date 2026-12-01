@@ -33,6 +33,8 @@ export default async function Page({params}:Props){
   const approved=await verifiedListings(category);
   const items=combineDirectory(references,approved);
   const pagePath='/rankings/'+category;
+  const social=category==='tiktok'||category==='facebook';
+  const otherSocial=category==='tiktok'?'facebook':'tiktok';
   const jsonLd=[
     breadcrumbs([
       {name:'Home',path:'/'},
@@ -57,11 +59,17 @@ export default async function Page({params}:Props){
     <p className="eyebrow">RANKLANKA · SRI LANKA DIRECTORY</p>
     <h1>{guide.title}</h1>
     <p>{guide.intro}</p>
+    {social&&<section className="glass">
+      <h2>Explore Sri Lankan {label.toLowerCase()} profiles by topic</h2>
+      <p>This directory currently has {references.length} editorially sourced account links. Use the topic filter below for news and media, education, tourism or public organisations. Topics describe the source's area of activity; they are not follower-based ranks or platform verification badges.</p>
+      <p>Account usernames, ownership and availability may change. Every editorial entry includes a cross-check link where the account was referenced. A community suggestion is separately labeled and appears only after review.</p>
+      <p><Link href={'/rankings/'+otherSocial}>Explore the Sri Lankan {otherSocial==='facebook'?'Facebook':'TikTok'} directory →</Link> · <Link href="/youtube">Public YouTube subscriber statistics →</Link></p>
+    </section>}
     <section className="glass">
       <h2>Browse {label.toLowerCase()} reference links</h2>
       <p className="table-notice"><strong>Alphabetical directory, not a popularity ranking.</strong> These reference links and approved community suggestions are not positions based on verified followers, traffic, ratings or performance.</p>
       <p>Last editorial source review: {directoryReviewDate}. External links and account ownership can change. Check the original source before relying on a listing.</p>
-      <DirectoryGrid items={items}/>
+      <DirectoryGrid items={items} category={category}/>
       <Link className="cta" href={'/submit?category='+encodeURIComponent(category)}>Suggest another listing →</Link>
     </section>
     <section className="glass">
