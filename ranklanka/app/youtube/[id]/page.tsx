@@ -3,18 +3,22 @@ import {creators} from '../../../lib/youtube';
 import {channelHistory} from '../../../lib/history';
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
+import {pageMetadata,structuredData,breadcrumbs} from '../../../lib/seo';
 
 type Props={params:Promise<{id:string}>};
 
 export async function generateMetadata({params}:Props){
   const {id}=await params;
   const creator=(await creators()).rows.find(x=>x.id===id);
-  return {
-    title:creator?`${creator.name} – YouTube statistics`:'Creator',
-    description:creator?`Public YouTube channel statistics and recorded history for ${creator.name}, where available. RankLanka is not a nationwide census.`:'Creator profile',
-    alternates:{canonical:`/youtube/${id}`},
-    robots:{index:!!creator,follow:true}
-  };
+  if(!creator)return pageMetadata('Creator not found','Creator profile unavailable','/youtube',{index:false});
+  const title=creator.name+' — Sri Lankan YouTube subscribers and channel stats';
+  const description='See public YouTube subscriber, view and video figures for '+creator.name+
+    ' when available, plus available recorded snapshots. Channel categories are estimates.';
+  const metadata=pageMetadata(title,description,'/youtube/'+id);
+  if(creator.photo&&metadata.openGraph&&typeof metadata.openGraph==='object'){
+    metadata.openGraph={...metadata.openGraph,images:[{url:creator.photo,alt:creator.name+' channel image'}]};
+  }
+  return metadata;
 }
 
 export default async function Page({params}:Props){
@@ -28,7 +32,14 @@ export default async function Page({params}:Props){
   const change=first&&latest&&first.captured_on!==latest.captured_on?
     (latest.subscriber_count??0)-(first.subscriber_count??0):null;
   return <>
-    <Link href="/youtube">← All creators</Link>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:structuredData(
+      breadcrumbs([{name:'Home',path:'/'},{name:'YouTube',path:'/youtube'},{name:creator.name,path:'/youtube/'+creator.id}])
+    )}}/>
+    <nav className="breadcrumbs" aria-label="Breadcrumb">
+      <Link href="/">Home</Link><span aria-hidden="true"> / </span>
+      <Link href="/youtube">YouTube creators</Link><span aria-hidden="true"> / </span>
+      <span aria-current="page">{creator.name}</span>
+    </nav>
     <section className="glass profile">
       <div>
         {creator.photo&&<img src={creator.photo} width={96} height={96} alt="" style={{borderRadius:'50%'}}/>}
