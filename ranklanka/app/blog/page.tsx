@@ -1,13 +1,21 @@
 import Link from 'next/link';
 import guides from '../../content/ai-guides.json';
+import {pageMetadata,structuredData,breadcrumbs} from '../../lib/seo';
 
-export const metadata={
-  title:'RankLanka insights and guides',
-  description:'Practical guides to understanding Sri Lankan YouTube creator rankings, public statistics, discovery and fair comparisons.'
-};
+export const metadata=pageMetadata(
+  'Sri Lankan YouTube guides and insights',
+  'Learn how Sri Lankan YouTube rankings work, what subscriber and view figures mean, how channels are discovered and how to compare creators fairly.',
+  '/blog'
+);
 
 export default function Page(){
   return <div>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:structuredData(
+      breadcrumbs([{name:'Home',path:'/'},{name:'Insights',path:'/blog'}])
+    )}}/>
+    <nav className="breadcrumbs" aria-label="Breadcrumb">
+      <Link href="/">Home</Link><span aria-hidden="true"> / </span><span aria-current="page">Insights</span>
+    </nav>
     <p className="eyebrow">RANKLANKA · EXPLAINERS</p>
     <h1>Insights and creator guides</h1>
     <p>Make sense of public YouTube statistics without confusing popularity, growth and quality. These guides explain what RankLanka can — and cannot — tell you.</p>
