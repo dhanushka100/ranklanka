@@ -1,4 +1,5 @@
 import {Share} from './share';
+import {HistoryCharts} from './history-charts';
 import {creators,creatorById} from '../../../lib/youtube';
 import {channelHistory} from '../../../lib/history';
 import {notFound} from 'next/navigation';
@@ -69,14 +70,16 @@ export default async function Page({params}:Props){
       </div>)}
     </div>
     <section className="glass">
-      <h2>Recorded channel statistics</h2>
-      <p>These are actual public YouTube Data API values recorded by RankLanka on the displayed UTC dates, not estimates or interpolated values. Snapshots only become available when history storage is configured and daily collection succeeds.</p>
+      <h2>Daily YouTube statistics and growth</h2>
+      <p>See saved public YouTube subscriber, view and video totals by UTC date. Compare the recorded values and day-to-day changes without invented history. Daily collection must run successfully before charts can appear.</p>
       {history.length===0?
         <p>No recorded history is available yet for this channel. Current statistics are shown above; no past growth is implied.</p>:
         <>
           <p>{history.length} recorded date{history.length===1?'':'s'} in the recent history window.
             {change!==null&&` Subscriber change between ${first?.captured_on} and ${latest?.captured_on}: ${change>=0?'+':''}${change.toLocaleString()}.`}
           </p>
+          <HistoryCharts history={history}/>
+          <h3>Recorded values by UTC date</h3>
           <div className="scroll"><table>
             <thead><tr><th scope="col">UTC date</th><th scope="col">Subscribers</th><th scope="col">Total views</th><th scope="col">Videos</th></tr></thead>
             <tbody>{[...history].reverse().map(snapshot=><tr key={snapshot.captured_on}>

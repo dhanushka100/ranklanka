@@ -31,3 +31,17 @@ footer nav a{text-decoration:underline;text-underline-offset:3px}
 .directory-card h3 a{text-decoration:underline;text-underline-offset:3px}
 .glass h3{margin:16px 0 6px;font-size:18px;font-weight:750}
 @media(max-width:600px){.breadcrumbs{gap:6px;font-size:13px}footer nav{gap:10px 14px}}
+
+/* YouTube growth charts: contrast and responsive layout in both themes. */
+.history-chart-wrap{min-width:0;margin:20px 0}
+.history-chart-wrap .filters{gap:8px;margin-bottom:12px}
+.history-chart-wrap .filters button{padding:8px 14px;min-height:40px}
+.history-chart-wrap .filters button.history-active{background:var(--maroon);color:var(--bg);border-color:var(--maroon);font-weight:750}
+.history-chart{height:320px;min-width:0;margin:16px 0;padding:14px 6px 6px 0;border:1px solid var(--line);border-radius:14px}
+.history-chart-caption{color:var(--muted);font-size:14px;line-height:1.65}
+.history-chart-caption strong{color:var(--fg)}
+.history-chart-empty{border:1px dashed var(--line);border-radius:12px;padding:20px 16px;margin:16px 0}
+@media(max-width:600px){
+  .history-chart{height:255px;padding:8px 0}
+  .history-chart-wrap .filters button{flex:1 1 auto}
+}

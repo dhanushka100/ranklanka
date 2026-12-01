@@ -1,5 +1,50 @@
 # RankLanka — activate historical data and moderation safety
 
+## RankLanka deployment status (checked 1 December 2026)
+
+This specific deployment now uses a dedicated Supabase project
+(`hrypupkkxgceuvbjilua`) with `public.listings`,
+`public.submission_attempts`, and `public.youtube_channel_snapshots`
+created and RLS enabled. Vercel Production has the relevant
+Supabase and cron environment variables set. An actual moderated
+submission was saved successfully and remained unapproved.
+
+The YouTube history table was empty at the time of this check:
+no historical snapshots have yet been recorded. The cron job is
+configured in `vercel.json` for `02:00 UTC` daily (07:30 Sri Lanka
+time). **Do not claim that daily collection is working until one
+successful authenticated cron execution saves rows.** It is not
+possible to reconstruct earlier daily counts from today's totals.
+
+Every YouTube channel profile now shows interactive recorded-total
+charts and consecutive-day difference charts once actual records exist.
+The subscriber, total-view, and video series are independently selectable.
+A daily difference is displayed only if both measurements are present
+on two adjacent UTC calendar dates; the chart does not invent values for
+missing days or hidden subscriber totals.
+
+The cron endpoint `GET /api/refresh` is protected by `CRON_SECRET`
+from Vercel's scheduler. The route responds with HTTP 503 if it fetched
+channels but did not save history, instead of reporting a misleading
+200. Keep the secret in the platform's server-side environment; do not
+expose it in chat or query strings.
+
+To verify the first real snapshot, visit Supabase Table Editor or run:
+
+```sql
+select captured_on, count(*) as channels
+from public.youtube_channel_snapshots
+group by captured_on
+order by captured_on desc
+limit 7;
+```
+
+Then view a saved channel's `/youtube/<channel-id>` profile. A single
+date permits a total point but not a day-to-day growth comparison.
+
+---
+
+
 The application contains the code for storing YouTube statistics, reading a limited public
 history and limiting submissions. **The database upgrade and environment secrets are NOT
 automatically installed by merging GitHub changes.** These steps must be completed

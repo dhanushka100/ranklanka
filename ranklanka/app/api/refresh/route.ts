@@ -11,8 +11,12 @@ export async function GET(request:Request){
     const {rows,status}=await creators();
     if(!rows.length)return Response.json({count:0,status,history:{state:'no_data',count:0}},{status:503});
     const history=await saveDailySnapshots(rows);
+    if(history.state!=='saved'){
+      console.error('RankLanka daily snapshot collection did not save:',history.state);
+    }
     return Response.json({count:rows.length,status,history},{
-      status:history.state==='error'?207:200,
+      // A cron run must not report success if no snapshot was stored.
+      status:history.state==='saved'?200:503,
       headers:{'Cache-Control':'no-store'}
     });
   }catch{
