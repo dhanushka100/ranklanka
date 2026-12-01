@@ -1,4 +1,5 @@
 import {isIP} from 'node:net';
+import {logSupabaseWriteFailure} from '../../../lib/supabase-write-failure';
 import {createHmac} from 'node:crypto';
 import {categories} from '../../../lib/categories';
 import {supabaseApiHeaders} from '../../../lib/supabase-headers';
@@ -27,8 +28,17 @@ export async function POST(req:Request){
     if(Number.isFinite(size)&&size>8192)return Response.json({message:'Submission too large.'},{status:413});
     const raw=await req.text();
     if(raw.length>8192)return Response.json({message:'Submission too large.'},{status:413});
-    const x=JSON.parse(raw);
-    if(!x||typeof x!=='object')return Response.json({message:'Invalid submission.'},{status:400});
+    // Distinguish malformed visitor JSON (400) from an unexpected upstream
+    // failure (503), so operational outages are not reported as user errors.
+    let x:Record<string,unknown>;
+    try {
+      const parsed:unknown=JSON.parse(raw);
+      if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))
+        return Response.json({message:'Invalid submission.'},{status:400});
+      x=parsed as Record<string,unknown>;
+    }catch{
+      return Response.json({message:'Invalid JSON.'},{status:400});
+    }
     // A hidden field discourages simple automated submissions; it is not a replacement for rate limiting.
     if(x.website)return Response.json({message:'Received for review.'},{status:202});
     if(typeof x.name!=='string'||!x.name.trim()||x.name.length>120||
@@ -65,7 +75,7 @@ export async function POST(req:Request){
         if(result.status===400&&problem?.message==='submission rate limit reached'){
           return Response.json({message:'Daily submission limit reached. Please try again tomorrow.'},{status:429});
         }
-        console.error('RankLanka limited submission failed:',result.status);
+        logSupabaseWriteFailure('limited_submission',result.status);
         return Response.json({message:'Submission service is currently unavailable.'},{status:503});
       }
     }else{
@@ -82,6 +92,8 @@ export async function POST(req:Request){
     }
     return Response.json({message:'Submitted for moderation. This does not guarantee publication.'},{status:201});
   }catch{
-    return Response.json({message:'Unable to process the submission right now.'},{status:400});
+    // Do not leak input, secrets or upstream response details to logs.
+    console.error('RankLanka submission encountered an unexpected operational failure');
+    return Response.json({message:'Submission service is temporarily unavailable.'},{status:503});
   }
 }

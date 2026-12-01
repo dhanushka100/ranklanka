@@ -1,5 +1,6 @@
 import type {Creator} from './youtube';
 import {supabaseApiHeaders} from './supabase-headers';
+import {logSupabaseWriteFailure} from './supabase-write-failure';
 
 /**
  * Keep this catalog separate from dated snapshots: cache entries are *not*
@@ -97,7 +98,7 @@ export async function saveCreatorCatalog(rows:Creator[]):Promise<WriteResult>{
       signal:AbortSignal.timeout(10000)
     });
     if(!response.ok){
-      console.error('RankLanka channel catalog write failed with status',response.status);
+      logSupabaseWriteFailure('youtube_catalog',response.status);
       return {state:'error',count:0};
     }
     return {state:'saved',count:payload.length};
