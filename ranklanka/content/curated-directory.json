@@ -7,19 +7,36 @@
         "name": "TV Derana",
         "url": "https://www.tiktok.com/@tvderanaofficial",
         "description": "TV Derana's TikTok profile; check the platform for current videos and follower counts.",
-        "sourceUrl": "https://www.youtube.com/watch?v=G8Q6NlluJ_M"
+        "sourceUrl": "https://www.youtube.com/watch?v=G8Q6NlluJ_M",
+        "topic": "News & media"
       },
       {
         "name": "Hiru News",
         "url": "https://www.tiktok.com/@hirunews",
         "description": "TikTok profile linked from Hiru News social channels.",
-        "sourceUrl": "https://t.me/s/hirunewsofficial"
+        "sourceUrl": "https://t.me/s/hirunewsofficial",
+        "topic": "News & media"
       },
       {
         "name": "Sri Lanka Tourism",
         "url": "https://www.tiktok.com/@destinationsrilanka",
         "description": "Tourism promotion TikTok account referenced by Sri Lanka Tourism Promotion Bureau.",
-        "sourceUrl": "https://www.srilanka.travel/"
+        "sourceUrl": "https://srilanka.travel/documents/tender2024/final_bid_document_india.pdf",
+        "topic": "Tourism"
+      },
+      {
+        "name": "ECU Sri Lanka Campus",
+        "url": "https://www.tiktok.com/@ecu_srilanka",
+        "description": "TikTok profile linked from ECU Sri Lanka Campus's public social account hub. Check the current platform account before relying on posts or follower figures.",
+        "sourceUrl": "https://linktr.ee/ecu_srilanka",
+        "topic": "Education"
+      },
+      {
+        "name": "Ceylon Open Campus",
+        "url": "https://www.tiktok.com/@ceylon.open.campus",
+        "description": "Education-related TikTok profile shared through Ceylon Open Campus's linked account hub; a reference link, not a popularity or accreditation assessment.",
+        "sourceUrl": "https://linktr.ee/coccampus",
+        "topic": "Education"
       }
     ],
     "facebook": [
@@ -27,19 +44,36 @@
         "name": "TV Derana",
         "url": "https://www.facebook.com/tvderanaofficial",
         "description": "Facebook page linked in TV Derana's programme descriptions.",
-        "sourceUrl": "https://www.youtube.com/watch?v=G8Q6NlluJ_M"
+        "sourceUrl": "https://www.youtube.com/watch?v=G8Q6NlluJ_M",
+        "topic": "News & media"
       },
       {
         "name": "Hiru News",
         "url": "https://www.facebook.com/hirunews",
         "description": "Hiru News Facebook page linked from its published social channel.",
-        "sourceUrl": "https://t.me/s/hirunewsofficial"
+        "sourceUrl": "https://t.me/s/hirunewsofficial",
+        "topic": "News & media"
       },
       {
         "name": "Sri Lanka Tourism",
         "url": "https://www.facebook.com/tourismsrilanka.gov.lk/",
         "description": "Sri Lanka Tourism's Facebook page listed in published tourism promotion reports.",
-        "sourceUrl": "https://www.srilanka.travel/"
+        "sourceUrl": "https://srilanka.travel/documents/tender2024/final_bid_document_india.pdf",
+        "topic": "Tourism"
+      },
+      {
+        "name": "ECU Sri Lanka Campus",
+        "url": "https://www.facebook.com/srilanka.ecu",
+        "description": "Facebook page linked from ECU Sri Lanka Campus's social profile hub. For admissions and course claims, cross-check against the institution's own website.",
+        "sourceUrl": "https://linktr.ee/ecu_srilanka",
+        "topic": "Education"
+      },
+      {
+        "name": "Department of Agriculture Sri Lanka",
+        "url": "https://www.facebook.com/SLKDOA/",
+        "description": "Facebook page referenced from Sri Lanka's Department of Agriculture website for agricultural information and public updates.",
+        "sourceUrl": "https://doa.gov.lk/naicc-services-ict-programs-social-media-si/",
+        "topic": "Government"
       }
     ],
     "instagram": [
