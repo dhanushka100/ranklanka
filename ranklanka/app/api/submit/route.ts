@@ -1,4 +1,5 @@
 import {isIP} from 'node:net';
+import {logSupabaseWriteFailure} from '../../../lib/supabase-write-failure';
 import {createHmac} from 'node:crypto';
 import {categories} from '../../../lib/categories';
 import {supabaseApiHeaders} from '../../../lib/supabase-headers';
@@ -65,7 +66,7 @@ export async function POST(req:Request){
         if(result.status===400&&problem?.message==='submission rate limit reached'){
           return Response.json({message:'Daily submission limit reached. Please try again tomorrow.'},{status:429});
         }
-        console.error('RankLanka limited submission failed:',result.status);
+        logSupabaseWriteFailure('limited_submission',result.status);
         return Response.json({message:'Submission service is currently unavailable.'},{status:503});
       }
     }else{
