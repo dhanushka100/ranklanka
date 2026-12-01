@@ -5,8 +5,8 @@ export type CategorySeoGuide={
 export const categorySeo:Record<string,CategorySeoGuide>={
   "tiktok": {
     "title": "Sri Lankan TikTok Accounts and Creators",
-    "description": "Find Sri Lankan TikTok profiles by topic: news, education and tourism, with original account links and published source references. No invented follower rankings.",
-    "intro": "Browse selected TikTok profiles for Sri Lankan news, tourism and education organisations. Each editorial account has a published cross-check source; use the topic filter to find an area of interest and verify that the platform username still points to the intended account.",
+    "description": "Browse source-linked Sri Lankan TikTok creators and organisations in education, music, media, tourism and business. Find published profile links without invented follower ranks.",
+    "intro": "Find selected Sri Lankan TikTok creators, educators, music publishers, small businesses and public-facing organisations. Use topic filters and published cross-check sources to find an account. The source may be a brand website, its video channel, a public account hub or a third-party profile directory; it is not proof of platform verification.",
     "how": "Open the TikTok profile, compare the account details with a link published by the organisation, and check recent posts for relevance. Usernames and profile ownership can change, so a saved link alone is not proof of ongoing authenticity.",
     "limit": "No TikTok API follower figures or comparable engagement data are integrated into RankLanka. The entries are alphabetical reference links rather than a list of the most-followed Sri Lankan TikTok accounts.",
     "faq": [
@@ -16,15 +16,15 @@ export const categorySeo:Record<string,CategorySeoGuide>={
       ],
       [
         "How can I check whether a TikTok account is official?",
-        "Look for a link from the organisation's own website or its other established channels and check current account details on TikTok."
+        "Check the account link on an organisation's website or established video channel. A third-party public creator directory may provide a lead but does not guarantee the TikTok account's current ownership or verification badge."
       ]
     ]
   },
   "facebook": {
     "title": "Sri Lankan Facebook Pages Directory",
-    "description": "Discover source-linked Sri Lankan Facebook pages for news, tourism, education and public organisations; filter by topic without invented follower rankings.",
-    "intro": "Find selected Sri Lankan Facebook pages for news, tourism, education and government information, with source links for cross-checking. Choose a topic or search by name. These entries are curated reference pages, not measured rankings or endorsements.",
-    "how": "Use the source link alongside the page link before trusting an organisation's identity. Look for website cross-links, consistent branding and a recent history of posts rather than deciding solely from a page name.",
+    "description": "Explore source-linked Sri Lankan Facebook creators, educators, artists, small brands and public organisations with topic filters. No invented follower rankings.",
+    "intro": "Find selected Sri Lankan Facebook pages for creators, music, education, news, tourism, government and small brands. Browse by topic or search a name. Each editorial reference has a published cross-check source; it may not establish current platform ownership or verification. These entries are not ranked by audience or engagement.",
+    "how": "Use the linked website, publisher's content channel or public creator directory to cross-check a Facebook page. Examine recent posts and account details. A third-party listing is not proof of an official platform badge or current ownership.",
     "limit": "The directory does not receive live Facebook followers, likes, reach or other page analytics. It therefore cannot establish which Sri Lankan Facebook page is the biggest or most engaging.",
     "faq": [
       [
