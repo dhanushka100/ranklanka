@@ -4,8 +4,8 @@ import {directoryCounts} from '../../lib/directory';
 import {pageMetadata,structuredData,breadcrumbs,SITE_URL} from '../../lib/seo';
 
 export const metadata=pageMetadata(
-  'Sri Lanka directories — creators, companies, schools and more',
-  'Browse Sri Lankan YouTube statistics and curated reference directories for apps, companies, schools, universities, sports, music, hotels, restaurants and social accounts.',
+  'Sri Lanka directories — creators and more',
+  'Find Sri Lankan YouTube rankings and curated links to apps, companies, schools, universities, sports, music, hotels, restaurants and social accounts.',
   '/rankings'
 );
 
