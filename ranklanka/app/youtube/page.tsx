@@ -5,8 +5,8 @@ import {pageMetadata,structuredData,breadcrumbs,SITE_URL} from '../../lib/seo';
 import {CreatorTable} from './table';
 
 export const metadata=pageMetadata(
-  'Sri Lankan YouTube creator rankings by subscribers',
-  'Browse Sri Lankan YouTube channels by public subscriber count. Search creators and compare views, videos and automatically estimated categories using YouTube Data API statistics.',
+  'Sri Lankan YouTube rankings by subscribers',
+  'Compare Sri Lankan YouTube channels by public subscriber count, total views and videos using available data from the YouTube Data API.',
   '/youtube'
 );
 export const revalidate=3600;
