@@ -113,7 +113,9 @@ export async function creators(options:{discover?:boolean}={}):Promise<{rows:Cre
   let incomplete=approved.incomplete;
 
   if(options.discover){
-    for(const q of queries){
+    // Parallelize independent searches so a slow provider does not exhaust
+    // the Vercel function duration before persistence begins.
+    await Promise.all(queries.map(async q=>{
       try{
         const data=await request('search',{
           part:'snippet',type:'channel',q,maxResults:'25',regionCode:'LK'
@@ -123,15 +125,17 @@ export async function creators(options:{discover?:boolean}={}):Promise<{rows:Cre
           if(typeof id==='string'&&valid(id))candidates.add(id);
         }
       }catch{incomplete=true;}
-    }
+    }));
   }
 
   const ids=[...new Set([...trusted,...candidates])].slice(0,250);
   const fresh=new Map<string,Creator>();
-  for(let i=0;i<ids.length;i+=50){
+  const batches:string[][]=[];
+  for(let i=0;i<ids.length;i+=50)batches.push(ids.slice(i,i+50));
+  await Promise.all(batches.map(async batch=>{
     try{
       const data=await request('channels',{
-        part:'snippet,statistics',id:ids.slice(i,i+50).join(',')
+        part:'snippet,statistics',id:batch.join(',')
       },key,3600);
       for(const channel of data.items||[]){
         if(!valid(channel.id)||!channel.snippet)continue;
@@ -141,7 +145,7 @@ export async function creators(options:{discover?:boolean}={}):Promise<{rows:Cre
         fresh.set(channel.id,toCreator(channel));
       }
     }catch{incomplete=true;}
-  }
+  }));
   const rows:Creator[]=[...fresh.values()];
   let staleCount=0;
   for(const previous of cached){
