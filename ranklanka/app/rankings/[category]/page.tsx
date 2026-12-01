@@ -61,7 +61,7 @@ export default async function Page({params}:Props){
     <p>{guide.intro}</p>
     {social&&<section className="glass">
       <h2>Explore Sri Lankan {label.toLowerCase()} profiles by topic</h2>
-      <p>This directory currently has {references.length} editorially sourced account links. Use the topic filter below for news and media, education, tourism or public organisations. Topics describe the source's area of activity; they are not follower-based ranks or platform verification badges.</p>
+      <p>This directory currently has {references.length} editorially sourced account links. Use the topic filter below for news and media, education, tourism, entertainment, businesses and public organisations. Topics describe the account's published area of activity; they are not follower-based ranks or platform verification badges.</p>
       <p>Account usernames, ownership and availability may change. Every editorial entry includes a cross-check link where the account was referenced. A community suggestion is separately labeled and appears only after review.</p>
       <p><Link href={'/rankings/'+otherSocial}>Explore the Sri Lankan {otherSocial==='facebook'?'Facebook':'TikTok'} directory →</Link> · <Link href="/youtube">Public YouTube subscriber statistics →</Link></p>
     </section>}
