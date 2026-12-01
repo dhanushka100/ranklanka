@@ -14,6 +14,23 @@ function isPublicHttpsUrl(raw:string):boolean {
   }catch{return false;}
 }
 
+function isYouTubeChannelUrl(raw:string):boolean{
+  try{
+    const url=new URL(raw);
+    const hostname=url.hostname.toLowerCase().replace(/\\.$/,'');
+    if(!['youtube.com','www.youtube.com','m.youtube.com'].includes(hostname))return false;
+    const path=decodeURIComponent(url.pathname).split('/').filter(Boolean);
+    if(path[0]?.startsWith('@')){
+      return path[0].length>1&&path.length<=2&&
+        (path.length===1||['featured','videos','streams','shorts','about','playlists'].includes(path[1]));
+    }
+    return path.length===2&&(
+      (path[0]==='channel'&&/^UC[\\w-]{22}$/.test(path[1]))||
+      (['c','user'].includes(path[0])&&path[1].length>1)
+    );
+  }catch{return false;}
+}
+
 export async function POST(req:Request){
   const base=process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -35,6 +52,11 @@ export async function POST(req:Request){
        typeof x.url!=='string'||x.url.length>500||!isPublicHttpsUrl(x.url)||
        !categories.some(c=>c[0]===x.category)){
       return Response.json({message:'Check the name, description, category and public HTTPS URL.'},{status:400});
+    }
+    if(x.category==='youtube'&&!isYouTubeChannelUrl(x.url)){
+      return Response.json({
+        message:'For YouTube, submit a channel profile URL (youtube.com/@creator or youtube.com/channel/UC...), not a video, Shorts or livestream link.'
+      },{status:400});
     }
     const listing={name:x.name.trim(),description:x.description.trim(),url:new URL(x.url).toString(),category:x.category};
     if(secureMode&&privilegedKey){
