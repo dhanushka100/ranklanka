@@ -30,6 +30,14 @@ for(const category of required){
       assert.equal(address.protocol,'https:',`${label}: ${field} must use HTTPS`);
       assert.ok(address.hostname.includes('.')&&!address.username&&!address.password,`${label}: invalid ${field}`);
     }
+    if(category==='tiktok'||category==='facebook'){
+      const acceptedTopics=['News & media','Tourism','Education','Government'];
+      assert.ok(acceptedTopics.includes(entry.topic),`${label}: social directory topic must be source-reviewed`);
+      const expectedHost=category==='tiktok'?'tiktok.com':'facebook.com';
+      const host=new URL(entry.url).hostname.toLowerCase();
+      assert.ok(host===expectedHost||host==='www.'+expectedHost,`${label}: link must be on ${expectedHost}`);
+      assert.ok(entry.sourceUrl!==entry.url,`${label}: editorial social link needs an independent cross-check location`);
+    }
     const name=entry.name.trim().toLocaleLowerCase();
     const url=entry.url.toLocaleLowerCase().replace(/\/$/,'');
     assert.ok(!seenNames.has(name),`${label}: duplicate name`);

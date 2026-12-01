@@ -2,27 +2,46 @@
 import {useMemo,useState} from 'react';
 import type {DirectoryListing} from '../../lib/directory';
 
-export function DirectoryGrid({items}:{items:DirectoryListing[]}){
+export function DirectoryGrid({items,category}:{items:DirectoryListing[];category?:string}){
   const [query,setQuery]=useState('');
+  const [topic,setTopic]=useState('');
+  const isSocial=category==='tiktok'||category==='facebook';
+  const topics=useMemo(()=>
+    isSocial?[...new Set(items.map(item=>item.topic||'Community suggestions'))].sort():[],
+    [isSocial,items]
+  );
   const filtered=useMemo(()=>{
     const term=query.trim().toLocaleLowerCase();
-    return term?items.filter(item=>(item.name+' '+item.description).toLocaleLowerCase().includes(term)):items;
-  },[items,query]);
+    return items.filter(item=>
+      (!isSocial||!topic||(item.topic||'Community suggestions')===topic)&&
+      (!term||(item.name+' '+item.description+' '+(item.topic||'')).toLocaleLowerCase().includes(term))
+    );
+  },[items,query,topic,isSocial]);
+  const clear=()=>{setQuery('');setTopic('');};
   return <div>
     <div className="filters">
       <input
         aria-label="Search directory listings"
         type="search"
-        placeholder="Search names and descriptions"
+        placeholder={isSocial?'Search accounts, names or topics':'Search names and descriptions'}
         value={query}
         onChange={event=>setQuery(event.target.value)}
       />
-      {query&&<button type="button" onClick={()=>setQuery('')}>Clear</button>}
+      {isSocial&&<select
+        aria-label="Filter social directory by topic"
+        value={topic}
+        onChange={event=>setTopic(event.target.value)}
+      >
+        <option value="">All topics</option>
+        {topics.map(value=><option key={value} value={value}>{value}</option>)}
+      </select>}
+      {(query||topic)&&<button type="button" onClick={clear}>Clear filters</button>}
     </div>
     <p role="status" aria-live="polite">{filtered.length} of {items.length} reference listing{items.length===1?'':'s'} shown · alphabetical order, not a popularity ranking</p>
     <div className="directory-grid">
       {filtered.map(item=><article className="glass directory-card" key={item.url}>
         <p className="eyebrow">{item.origin==='approved'?'APPROVED COMMUNITY SUGGESTION':'EDITORIAL REFERENCE'}</p>
+        {isSocial&&<p><small>Topic: {item.topic||'Community suggestion · not categorised'}</small></p>}
         <h3>{item.name}</h3>
         <p>{item.description}</p>
         <div className="directory-links">
@@ -32,6 +51,6 @@ export function DirectoryGrid({items}:{items:DirectoryListing[]}){
         </div>
       </article>)}
     </div>
-    {!filtered.length&&<p className="glass">No matching listings. Try another search.</p>}
+    {!filtered.length&&<p className="glass">No matching listings. Try another search or clear the topic filter.</p>}
   </div>;
 }
