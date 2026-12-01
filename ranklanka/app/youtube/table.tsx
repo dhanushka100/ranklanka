@@ -1,2 +1,56 @@
-'use client';import {useState} from 'react';import Link from 'next/link';import type {Creator} from '../../lib/youtube';
-export function CreatorTable({rows}:{rows:Creator[]}){const [q,Q]=useState('');const [limit,L]=useState(100);const [sort,S]=useState('subscribers');const ranked=rows.map(x=>({...x,rank:x.subscribers===null?null:1+rows.filter(y=>y.subscribers!==null&&y.subscribers>x.subscribers!).length}));return <section className="glass"><div className="filters"><input aria-label="Search creators" placeholder="Search creators" value={q} onChange={e=>Q(e.target.value)}/><select aria-label="Sort metric" value={sort} onChange={e=>S(e.target.value)}><option value="subscribers">Subscribers</option><option value="views">Views</option><option value="videos">Videos</option></select><select aria-label="List size" value={limit} onChange={e=>L(Number(e.target.value))}>{[10,50,100,250].map(n=><option key={n} value={n}>Top {n}</option>)}</select></div><div className="scroll"><table><thead><tr><th>Subscriber rank</th><th>Creator</th><th>Category</th><th>Subscribers</th><th>Views</th><th>Videos</th></tr></thead><tbody>{ranked.filter(x=>x.name.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>sort==='views'?(b.views??-1)-(a.views??-1):sort==='videos'?(b.videos??-1)-(a.videos??-1):0).slice(0,limit).map(x=><tr key={x.id}><td>{x.rank===null?'—':['🥇','🥈','🥉'][x.rank-1]||x.rank}</td><td><Link className="creator-name" href={'/youtube/'+x.id}>{x.photo&&<img src={x.photo} alt="" width={44} height={44} style={{borderRadius:'50%',verticalAlign:'middle',marginRight:12}}/>}{x.name}</Link></td><td>{x.category}</td><td>{x.subscribers?.toLocaleString()??'Hidden'}</td><td>{x.views?.toLocaleString()??'—'}</td><td>{x.videos?.toLocaleString()??'—'}</td></tr>)}</tbody></table></div>{!rows.length&&<p>No verified channel data available yet.</p>}</section>}
+'use client';
+import {useState} from 'react';
+import Link from 'next/link';
+import type {Creator} from '../../lib/youtube';
+
+type SortKey='subscribers'|'views'|'videos';
+export function CreatorTable({rows}:{rows:Creator[]}){
+  const [q,setQ]=useState('');
+  const [category,setCategory]=useState('');
+  const [limit,setLimit]=useState(50);
+  const [sort,setSort]=useState<SortKey>('subscribers');
+  const categories=[...new Set(rows.map(x=>x.category))].sort();
+  const bySubscribers=[...rows].filter(x=>x.subscribers!==null).sort((a,b)=>(b.subscribers??0)-(a.subscribers??0));
+  const ranks=new Map<string,number>();
+  bySubscribers.forEach((x,i)=>{
+    const previous=i===0?undefined:bySubscribers[i-1];
+    ranks.set(x.id,previous&&previous.subscribers===x.subscribers?(ranks.get(previous.id)??i+1):i+1);
+  });
+  const query=q.trim().toLocaleLowerCase();
+  const matches=rows.filter(x=>(!category||x.category===category)&&(!query||(x.name+' '+x.category).toLocaleLowerCase().includes(query)));
+  const metric=(x:Creator)=>(x[sort]??-1);
+  const ordered=[...matches].sort((a,b)=>metric(b)-metric(a)||a.name.localeCompare(b.name));
+  const shown=ordered.slice(0,limit);
+  return <section className="glass" aria-label="YouTube creator leaderboard">
+    <div className="filters">
+      <input type="search" aria-label="Search creators" placeholder="Search channel names" value={q} onChange={e=>setQ(e.target.value)}/>
+      <select aria-label="Filter category" value={category} onChange={e=>setCategory(e.target.value)}>
+        <option value="">All categories</option>{categories.map(x=><option key={x} value={x}>{x}</option>)}
+      </select>
+      <select aria-label="Sort metric" value={sort} onChange={e=>setSort(e.target.value as SortKey)}>
+        <option value="subscribers">Sort: subscribers</option>
+        <option value="views">Sort: total views</option>
+        <option value="videos">Sort: video count</option>
+      </select>
+      <select aria-label="List size" value={limit} onChange={e=>setLimit(Number(e.target.value))}>
+        {[10,50,100,250].map(n=><option key={n} value={n}>Show up to {n}</option>)}
+      </select>
+    </div>
+    <p role="status" aria-live="polite">{matches.length} matching channels · showing {shown.length}. Subscriber rank stays based on public subscriber totals even when you change sorting.</p>
+    <div className="scroll"><table>
+      <thead><tr><th scope="col">Subscriber rank</th><th scope="col">Creator</th><th scope="col">Category estimate</th><th scope="col">Subscribers</th><th scope="col">Views</th><th scope="col">Videos</th></tr></thead>
+      <tbody>{shown.map(x=>{
+        const rank=ranks.get(x.id);
+        return <tr key={x.id}>
+          <td>{rank===undefined?'—':['🥇','🥈','🥉'][rank-1]||rank}</td>
+          <td><Link className="creator-name" href={'/youtube/'+x.id}>{x.photo&&<img src={x.photo} alt="" width={44} height={44} style={{borderRadius:'50%',verticalAlign:'middle',marginRight:12}}/>}{x.name}</Link></td>
+          <td>{x.category}</td><td>{x.subscribers?.toLocaleString()??'Hidden'}</td>
+          <td>{x.views?.toLocaleString()??'Unavailable'}</td><td>{x.videos?.toLocaleString()??'Unavailable'}</td>
+        </tr>;
+      })}</tbody>
+    </table></div>
+    {!rows.length&&<p>No channel statistics are available right now. The YouTube API may be unconfigured or temporarily unavailable.</p>}
+    {!!rows.length&&!matches.length&&<p>No channels match your search and category filters. Try a different search or select All categories.</p>}
+    <p><Link href="/methodology">How are these channels ranked? →</Link></p>
+  </section>;
+}
