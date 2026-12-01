@@ -2,6 +2,7 @@ import {isIP} from 'node:net';
 import {createHmac} from 'node:crypto';
 import {categories} from '../../../lib/categories';
 import {supabaseApiHeaders} from '../../../lib/supabase-headers';
+import {parseYouTubeProfile} from '../../../lib/youtube-profile-url';
 
 function isPublicHttpsUrl(raw:string):boolean {
   try {
@@ -11,23 +12,6 @@ function isPublicHttpsUrl(raw:string):boolean {
     if(!host.includes('.')||isIP(host)!==0||host==='localhost')return false;
     if(['.local','.localhost','.internal','.test','.invalid','.example'].some(s=>host.endsWith(s)))return false;
     return true;
-  }catch{return false;}
-}
-
-function isYouTubeChannelUrl(raw:string):boolean{
-  try{
-    const url=new URL(raw);
-    const hostname=url.hostname.toLowerCase().replace(/\.$/,'');
-    if(!['youtube.com','www.youtube.com','m.youtube.com'].includes(hostname))return false;
-    const path=decodeURIComponent(url.pathname).split('/').filter(Boolean);
-    if(path[0]?.startsWith('@')){
-      return path[0].length>1&&path.length<=2&&
-        (path.length===1||['featured','videos','streams','shorts','about','playlists'].includes(path[1]));
-    }
-    return path.length===2&&(
-      (path[0]==='channel'&&/^UC[\w-]{22}$/.test(path[1]))||
-      (['c','user'].includes(path[0])&&path[1].length>1)
-    );
   }catch{return false;}
 }
 
@@ -53,7 +37,7 @@ export async function POST(req:Request){
        !categories.some(c=>c[0]===x.category)){
       return Response.json({message:'Check the name, description, category and public HTTPS URL.'},{status:400});
     }
-    if(x.category==='youtube'&&!isYouTubeChannelUrl(x.url)){
+    if(x.category==='youtube'&&!parseYouTubeProfile(x.url)){
       return Response.json({
         message:'For YouTube, submit a channel profile URL (youtube.com/@creator or youtube.com/channel/UC...), not a video, Shorts or livestream link.'
       },{status:400});

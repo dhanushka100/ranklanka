@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "check:content": "node scripts/validate-curated.mjs"
+    "check:content": "node scripts/validate-curated.mjs",
+    "test:youtube-urls": "node --experimental-strip-types scripts/test-youtube-urls.mjs"
   },
   "dependencies": {
     "next": "^15.5.0",

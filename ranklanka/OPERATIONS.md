@@ -159,3 +159,7 @@ through a public admin UI.
   automated article fact-checking exists.
 - No script can configure Vercel secrets or execute SQL in your Supabase project
   just because it has access to the GitHub repository.
+
+## Manually approved YouTube submissions and discovery
+
+An approved public YouTube listing can now be added to the creator index after its source URL is parsed and checked with the official YouTube Data API. Only supported channel URLs are accepted (`youtube.com/channel/UC…`, `youtube.com/@handle`, or `youtube.com/user/name`). Video, Shorts, livestream and unresolvable legacy `/c/name` URLs are not channel IDs. Never approve an unrelated account simply to boost the ranking. Editor approval and a successful public API lookup are required; this is not a national census or an identity guarantee. To protect API quota and server latency, only the first 25 approved YouTube listing URLs are considered by the automatic discovery path, while no more than 250 total channels enter the cached index. The public API lookups are cached for up to 24 hours for handle/username discovery and one hour for statistics.
