@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {Leaderboard} from '../../ui';
+import {Leaderboard} from '../../demo-components';
 import {provider} from '../../../lib/data';
 import {pageMetadata} from '../../../lib/seo';
 
