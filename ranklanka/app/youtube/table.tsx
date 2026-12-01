@@ -43,7 +43,7 @@ export function CreatorTable({rows}:{rows:Creator[]}){
         const rank=ranks.get(x.id);
         return <tr key={x.id}>
           <td>{rank===undefined?'—':['🥇','🥈','🥉'][rank-1]||rank}</td>
-          <td><Link className="creator-name" href={'/youtube/'+x.id}>{x.photo&&<img src={x.photo} alt="" width={44} height={44} style={{borderRadius:'50%',verticalAlign:'middle',marginRight:12}}/>}{x.name}</Link></td>
+          <td><Link className="creator-name" href={'/youtube/'+x.id}>{x.photo&&<img src={x.photo} alt="" width={44} height={44} style={{borderRadius:'50%',verticalAlign:'middle',marginRight:12}}/>}{x.name}</Link>{x.cachedAt&&<small>Last verified {x.cachedAt.slice(0,10)} UTC · cached (not current)</small>}</td>
           <td>{x.category}</td><td>{x.subscribers?.toLocaleString()??'Hidden'}</td>
           <td>{x.views?.toLocaleString()??'Unavailable'}</td><td>{x.videos?.toLocaleString()??'Unavailable'}</td>
         </tr>;
