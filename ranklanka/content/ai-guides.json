@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "reading-hidden-subscriber-counts",
+    "title": "Understanding hidden subscriber counts",
+    "summary": "Learn why missing subscriber totals should not be treated as zero and how to compare public channel statistics fairly.",
+    "sections": [
+      {
+        "heading": "Hidden does not mean zero",
+        "paragraphs": [
+          "Some YouTube channels do not provide a public subscriber total through the data RankLanka receives. An unavailable number should never be interpreted as a channel having no subscribers.",
+          "RankLanka keeps these channels discoverable where possible while excluding them from numerical subscriber ranking. That avoids inventing a position from missing information."
+        ]
+      },
+      {
+        "heading": "Compare the figures that are available",
+        "paragraphs": [
+          "A channel's publicly available view and video totals can provide additional context, but neither metric is a substitute for a missing subscriber total.",
+          "Use the official channel link to check the creator's current public presence. RankLanka's automated index may be incomplete or temporarily unavailable."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "discovering-sri-lankan-youtube-channels",
+    "title": "How channels are discovered in Sri Lanka",
+    "summary": "Understand the limitations of automated channel discovery and why a creator may not appear in a national directory.",
+    "sections": [
+      {
+        "heading": "Discovery begins with a limited search",
+        "paragraphs": [
+          "RankLanka combines configured YouTube channel identifiers with results from Sri Lanka-related discovery searches. Not every relevant channel will appear in those search responses.",
+          "For automatically discovered channels, YouTube's channel metadata helps determine whether the channel is associated with Sri Lanka. Location metadata may be missing even for relevant creators."
+        ]
+      },
+      {
+        "heading": "A directory is not a census",
+        "paragraphs": [
+          "The index is an evolving collection, not a complete list of every Sri Lankan YouTube creator. A missing channel must not be described as unpopular or ineligible.",
+          "Categories are estimated using the channel title and description. Visitors should verify a creator's actual topics through the official channel before relying on a category label."
+        ]
+      }
+    ]
+  }
+]
