@@ -17,7 +17,7 @@ function isPublicHttpsUrl(raw:string):boolean {
 function isYouTubeChannelUrl(raw:string):boolean{
   try{
     const url=new URL(raw);
-    const hostname=url.hostname.toLowerCase().replace(/\\.$/,'');
+    const hostname=url.hostname.toLowerCase().replace(/\.$/,'');
     if(!['youtube.com','www.youtube.com','m.youtube.com'].includes(hostname))return false;
     const path=decodeURIComponent(url.pathname).split('/').filter(Boolean);
     if(path[0]?.startsWith('@')){
@@ -25,7 +25,7 @@ function isYouTubeChannelUrl(raw:string):boolean{
         (path.length===1||['featured','videos','streams','shorts','about','playlists'].includes(path[1]));
     }
     return path.length===2&&(
-      (path[0]==='channel'&&/^UC[\\w-]{22}$/.test(path[1]))||
+      (path[0]==='channel'&&/^UC[\w-]{22}$/.test(path[1]))||
       (['c','user'].includes(path[0])&&path[1].length>1)
     );
   }catch{return false;}
