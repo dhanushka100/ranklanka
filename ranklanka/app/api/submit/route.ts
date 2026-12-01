@@ -1,4 +1,5 @@
 import {isIP} from 'node:net';
+import {createHmac} from 'node:crypto';
 import {categories} from '../../../lib/categories';
 
 function isPublicHttpsUrl(raw:string):boolean {
@@ -15,7 +16,9 @@ function isPublicHttpsUrl(raw:string):boolean {
 export async function POST(req:Request){
   const base=process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if(!base||!key)return Response.json({message:'Submissions are currently unavailable.'},{status:503});
+  const privilegedKey=process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const secureMode=process.env.SUBMISSION_RATE_LIMIT_ENABLED==='true';
+  if(!base||!key||(secureMode&&!privilegedKey))return Response.json({message:'Submissions are currently unavailable.'},{status:503});
   try{
     if(!req.headers.get('content-type')?.includes('application/json'))return Response.json({message:'Expected JSON.'},{status:415});
     const size=Number(req.headers.get('content-length'));
@@ -32,14 +35,44 @@ export async function POST(req:Request){
        !categories.some(c=>c[0]===x.category)){
       return Response.json({message:'Check the name, description, category and public HTTPS URL.'},{status:400});
     }
-    const url=new URL('/rest/v1/listings',base);
-    const response=await fetch(url,{
-      method:'POST',
-      headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
-      body:JSON.stringify({name:x.name.trim(),description:x.description.trim(),url:new URL(x.url).toString(),category:x.category}),
-      signal:AbortSignal.timeout(8000)
-    });
-    if(!response.ok)return Response.json({message:'Submission service is unavailable. Please try again later.'},{status:502});
+    const listing={name:x.name.trim(),description:x.description.trim(),url:new URL(x.url).toString(),category:x.category};
+    if(secureMode&&privilegedKey){
+      // The server supplies a keyed hash of the request IP; never accept an IP hash from the browser.
+      // Platform forwarding headers help rate limiting, but do not eliminate distributed spam.
+      const forwarded=req.headers.get('x-vercel-forwarded-for')||req.headers.get('x-forwarded-for')||'';
+      const ip=forwarded.split(',')[0]?.trim()||'unavailable';
+      const token=createHmac('sha256',privilegedKey).update(ip).digest('hex');
+      const endpoint=new URL('/rest/v1/rpc/submit_limited_listing',base);
+      const result=await fetch(endpoint,{
+        method:'POST',
+        headers:{apikey:privilegedKey,Authorization:'Bearer '+privilegedKey,'Content-Type':'application/json'},
+        body:JSON.stringify({
+          p_token_hash:token,p_name:listing.name,p_category:listing.category,
+          p_url:listing.url,p_description:listing.description
+        }),
+        cache:'no-store',
+        signal:AbortSignal.timeout(8000)
+      });
+      if(!result.ok){
+        const problem=await result.json().catch(()=>({}));
+        if(result.status===400&&problem?.message==='submission rate limit reached'){
+          return Response.json({message:'Daily submission limit reached. Please try again tomorrow.'},{status:429});
+        }
+        console.error('RankLanka limited submission failed:',result.status);
+        return Response.json({message:'Submission service is currently unavailable.'},{status:503});
+      }
+    }else{
+      // Backward-compatible mode for installations which have not enabled the SQL migration.
+      // This mode has no durable rate limit. Enable secured mode before broad public launch.
+      const url=new URL('/rest/v1/listings',base);
+      const response=await fetch(url,{
+        method:'POST',
+        headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
+        body:JSON.stringify(listing),
+        signal:AbortSignal.timeout(8000)
+      });
+      if(!response.ok)return Response.json({message:'Submission service is unavailable. Please try again later.'},{status:502});
+    }
     return Response.json({message:'Submitted for moderation. This does not guarantee publication.'},{status:201});
   }catch{
     return Response.json({message:'Unable to process the submission right now.'},{status:400});
