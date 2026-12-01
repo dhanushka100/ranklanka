@@ -5,7 +5,7 @@ export type CategorySeoGuide={
 export const categorySeo:Record<string,CategorySeoGuide>={
   "tiktok": {
     "title": "Sri Lankan TikTok Accounts and Creators",
-    "description": "Browse source-linked Sri Lankan TikTok creators and organisations in education, music, media, tourism and business. Find published profile links without invented follower ranks.",
+    "description": "Find Sri Lankan TikTok creators, educators, music and business profiles by topic, with source links. Alphabetical listings, not follower rankings.",
     "intro": "Find selected Sri Lankan TikTok creators, educators, music publishers, small businesses and public-facing organisations. Use topic filters and published cross-check sources to find an account. The source may be a brand website, its video channel, a public account hub or a third-party profile directory; it is not proof of platform verification.",
     "how": "Open the TikTok profile, compare the account details with a link published by the organisation, and check recent posts for relevance. Usernames and profile ownership can change, so a saved link alone is not proof of ongoing authenticity.",
     "limit": "No TikTok API follower figures or comparable engagement data are integrated into RankLanka. The entries are alphabetical reference links rather than a list of the most-followed Sri Lankan TikTok accounts.",
