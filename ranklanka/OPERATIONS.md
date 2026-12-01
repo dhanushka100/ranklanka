@@ -47,6 +47,29 @@ step 4 immediately afterwards, and verify the current `listings` table exists.
 This upgrade is for the original schema in `supabase.sql`. Do not run it
 against an unrelated database.
 
+
+## Troubleshooting HTTP 401 from Supabase
+
+If a real listing submission returns `Submission service is currently unavailable`
+and Vercel logs say `RankLanka limited submission failed: 401`, the backend's
+privileged API credential was rejected. The server supports both the legacy
+`service_role` JWT and modern `sb_secret_...` API keys; new opaque keys must
+go in the `apikey` header only, not `Authorization: Bearer`.
+
+In the **RankLanka Supabase project**, confirm the project ID is
+`hrypupkkxgceuvbjilua`. From this project's **Settings → API Keys**,
+choose an active **Secret key** or the legacy `service_role` key. Enter it
+directly in **RankLanka Vercel → Settings → Environment Variables**, as
+`SUPABASE_SERVICE_ROLE_KEY` targeting **Production** only. Do not use
+the anon or publishable key for this variable, and do not share the key in
+chat, GitHub, screenshots or public client code.
+
+Save the corrected value, redeploy Production (environment variables are
+captured by individual deployments), and test the submission form. A
+successful public submission returns HTTP 201 and appears as
+`approved=false` in `public.listings`. A wrong-project or disabled key
+will still return 401 even after the modern-key header fix.
+
 ## 4. Enable protected form handling
 
 In Vercel Production environment variables, set
