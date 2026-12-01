@@ -7,7 +7,7 @@ import Link from 'next/link';
 export const revalidate=3600;
 export const metadata=pageMetadata(
   'Sri Lankan YouTube statistics and directories',
-  'Explore public Sri Lankan YouTube channel subscriber statistics and browse sourced directories for TikTok, Instagram, universities, hotels, companies, schools, music and more.',
+  'Browse Sri Lankan YouTube subscriber rankings and sourced directories for TikTok, Instagram, universities, hotels, companies, schools, music and more.',
   '/'
 );
 
