@@ -11,3 +11,13 @@ body{background:var(--bg);line-height:1.55}header{padding:14px max(4vw,16px);gap
 /* Hide the form honeypot from human visitors and keyboard navigation. */
 .bot-trap{position:absolute;width:1px;height:1px;overflow:hidden;left:-9999px;top:auto}
 button:disabled{opacity:.6;cursor:not-allowed}
+
+/* Sourced reference directories: clearly separate listings from statistical scores. */
+.directory-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:14px;margin:18px 0}
+.directory-card{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.directory-card .eyebrow{font-size:11px;letter-spacing:1.2px;margin:0}
+.directory-card h3{font-size:19px;line-height:1.3;font-weight:750;margin:0}
+.directory-card p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+.directory-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:12px}
+.directory-links a{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--maroon)}
+@media(max-width:600px){.directory-grid{grid-template-columns:1fr}.directory-card{padding:16px}}

@@ -1,0 +1,406 @@
+{
+  "updatedOn": "2026-12-01",
+  "editorialNote": "Curated reference links; inclusion is not a performance ranking, paid endorsement, current follower count or guarantee of account verification.",
+  "categories": {
+    "tiktok": [
+      {
+        "name": "TV Derana",
+        "url": "https://www.tiktok.com/@tvderanaofficial",
+        "description": "TV Derana's TikTok profile; check the platform for current videos and follower counts.",
+        "sourceUrl": "https://www.youtube.com/watch?v=G8Q6NlluJ_M"
+      },
+      {
+        "name": "Hiru News",
+        "url": "https://www.tiktok.com/@hirunews",
+        "description": "TikTok profile linked from Hiru News social channels.",
+        "sourceUrl": "https://t.me/s/hirunewsofficial"
+      },
+      {
+        "name": "Sri Lanka Tourism",
+        "url": "https://www.tiktok.com/@destinationsrilanka",
+        "description": "Tourism promotion TikTok account referenced by Sri Lanka Tourism Promotion Bureau.",
+        "sourceUrl": "https://www.srilanka.travel/"
+      }
+    ],
+    "facebook": [
+      {
+        "name": "TV Derana",
+        "url": "https://www.facebook.com/tvderanaofficial",
+        "description": "Facebook page linked in TV Derana's programme descriptions.",
+        "sourceUrl": "https://www.youtube.com/watch?v=G8Q6NlluJ_M"
+      },
+      {
+        "name": "Hiru News",
+        "url": "https://www.facebook.com/hirunews",
+        "description": "Hiru News Facebook page linked from its published social channel.",
+        "sourceUrl": "https://t.me/s/hirunewsofficial"
+      },
+      {
+        "name": "Sri Lanka Tourism",
+        "url": "https://www.facebook.com/tourismsrilanka.gov.lk/",
+        "description": "Sri Lanka Tourism's Facebook page listed in published tourism promotion reports.",
+        "sourceUrl": "https://www.srilanka.travel/"
+      }
+    ],
+    "instagram": [
+      {
+        "name": "Sri Lanka Cricket",
+        "url": "https://www.instagram.com/officialslc/",
+        "description": "Instagram account associated with the national cricket body.",
+        "sourceUrl": "https://srilankacricket.lk/"
+      },
+      {
+        "name": "Sri Lanka Tourism",
+        "url": "https://www.instagram.com/destination_srilanka/",
+        "description": "Instagram account listed by Sri Lanka's tourism promotion authority.",
+        "sourceUrl": "https://www.srilanka.travel/"
+      },
+      {
+        "name": "Wanindu Hasaranga",
+        "url": "https://www.instagram.com/wanindu_49_waniya/",
+        "description": "Public Instagram account of Sri Lankan cricketer Wanindu Hasaranga.",
+        "sourceUrl": "https://handledex.com/en/person/wanindu-hasaranga/"
+      },
+      {
+        "name": "Kusal Mendis",
+        "url": "https://www.instagram.com/kusalmendis.13/",
+        "description": "Public Instagram account of Sri Lankan cricketer Kusal Mendis.",
+        "sourceUrl": "https://handledex.com/en/person/kusal-mendis/"
+      },
+      {
+        "name": "Pathum Nissanka",
+        "url": "https://www.instagram.com/pathum_18/",
+        "description": "Public Instagram account of Sri Lankan cricketer Pathum Nissanka.",
+        "sourceUrl": "https://handledex.com/en/group/sri-lanka/"
+      }
+    ],
+    "gaming": [
+      {
+        "name": "Gamer.LK",
+        "url": "https://gamer.lk/",
+        "description": "Sri Lankan esports events, gaming community and competitive gaming news.",
+        "sourceUrl": "https://gamer.lk/"
+      },
+      {
+        "name": "Sri Lanka Esports Association",
+        "url": "https://esports.lk/",
+        "description": "National esports association, tournaments and team information.",
+        "sourceUrl": "https://esports.lk/"
+      },
+      {
+        "name": "Quest Esports LK",
+        "url": "https://questesports.lk/",
+        "description": "Sri Lankan esports organisation and competitions.",
+        "sourceUrl": "https://questesports.lk/"
+      },
+      {
+        "name": "Play Expo by Gamer.LK",
+        "url": "https://playexpo.lk/",
+        "description": "Sri Lankan gaming, esports and pop-culture event information.",
+        "sourceUrl": "https://playexpo.lk/"
+      }
+    ],
+    "celebrities": [
+      {
+        "name": "Yohani",
+        "url": "https://www.yohanimusic.com/",
+        "description": "Official artist website for Sri Lankan singer and songwriter Yohani.",
+        "sourceUrl": "https://www.yohanimusic.com/"
+      },
+      {
+        "name": "Bathiya & Santhush",
+        "url": "https://www.bnsmusic.com/",
+        "description": "Official website of the Sri Lankan musical duo Bathiya & Santhush.",
+        "sourceUrl": "https://www.bnsmusic.com/"
+      },
+      {
+        "name": "Yohaan Rajapakse",
+        "url": "https://yohaanrajapakse.com/",
+        "description": "Official music website for Sri Lankan musician Yohaan Rajapakse.",
+        "sourceUrl": "https://yohaanrajapakse.com/"
+      },
+      {
+        "name": "Wanindu Hasaranga",
+        "url": "https://www.instagram.com/wanindu_49_waniya/",
+        "description": "Public social profile of Sri Lankan cricketer Wanindu Hasaranga.",
+        "sourceUrl": "https://handledex.com/en/person/wanindu-hasaranga/"
+      },
+      {
+        "name": "Kusal Mendis",
+        "url": "https://www.instagram.com/kusalmendis.13/",
+        "description": "Public social profile of Sri Lankan cricketer Kusal Mendis.",
+        "sourceUrl": "https://handledex.com/en/person/kusal-mendis/"
+      }
+    ],
+    "music": [
+      {
+        "name": "Yohani",
+        "url": "https://www.yohanimusic.com/",
+        "description": "Sri Lankan singer-songwriter's official music website.",
+        "sourceUrl": "https://www.yohanimusic.com/"
+      },
+      {
+        "name": "Bathiya & Santhush",
+        "url": "https://www.bnsmusic.com/",
+        "description": "Official site of the Sri Lankan music duo.",
+        "sourceUrl": "https://www.bnsmusic.com/"
+      },
+      {
+        "name": "Yohaan Rajapakse",
+        "url": "https://yohaanrajapakse.com/",
+        "description": "Musician and music producer's official website.",
+        "sourceUrl": "https://yohaanrajapakse.com/"
+      },
+      {
+        "name": "Maharaja Entertainments",
+        "url": "https://me.lk/",
+        "description": "Music production, artist management and distribution.",
+        "sourceUrl": "https://me.lk/"
+      },
+      {
+        "name": "Saregama Music",
+        "url": "https://saregamamusic.lk/",
+        "description": "Sri Lankan music production studio and recordings.",
+        "sourceUrl": "https://saregamamusic.lk/"
+      }
+    ],
+    "sports": [
+      {
+        "name": "Sri Lanka Cricket",
+        "url": "https://srilankacricket.lk/",
+        "description": "Official news and information from Sri Lanka Cricket.",
+        "sourceUrl": "https://srilankacricket.lk/"
+      },
+      {
+        "name": "Sri Lanka Athletics",
+        "url": "https://sriathletics.lk/",
+        "description": "News and information from Sri Lanka Athletics.",
+        "sourceUrl": "https://sriathletics.lk/"
+      },
+      {
+        "name": "Sri Lanka Esports Association",
+        "url": "https://esports.lk/",
+        "description": "Information about Sri Lankan competitive esports.",
+        "sourceUrl": "https://esports.lk/"
+      },
+      {
+        "name": "National Olympic Committee of Sri Lanka",
+        "url": "https://www.olympic.lk/",
+        "description": "Sri Lanka's national Olympic organisation and sports information.",
+        "sourceUrl": "https://www.olympic.lk/"
+      }
+    ],
+    "universities": [
+      {
+        "name": "University of Colombo",
+        "url": "https://cmb.ac.lk/",
+        "description": "Public university with its main institutional website.",
+        "sourceUrl": "https://cmb.ac.lk/"
+      },
+      {
+        "name": "University of Moratuwa",
+        "url": "https://uom.lk/",
+        "description": "Sri Lankan public university; consult its institutional website for programmes.",
+        "sourceUrl": "https://www.mohe.gov.lk/index.php?Itemid=101&id=22&lang=en&option=com_content&view=category"
+      },
+      {
+        "name": "University of Peradeniya",
+        "url": "https://www.pdn.ac.lk/",
+        "description": "Public university with official campus, academic and admissions information.",
+        "sourceUrl": "https://www.pdn.ac.lk/"
+      },
+      {
+        "name": "University of Kelaniya",
+        "url": "https://www.kln.ac.lk/",
+        "description": "Public university; official academic and faculty information.",
+        "sourceUrl": "https://www.kln.ac.lk/"
+      },
+      {
+        "name": "University of Sri Jayewardenepura",
+        "url": "https://www.sjp.ac.lk/",
+        "description": "Public university with official programme and faculty information.",
+        "sourceUrl": "https://www.sjp.ac.lk/"
+      }
+    ],
+    "schools": [
+      {
+        "name": "Royal College Colombo",
+        "url": "https://royalcollege.lk/",
+        "description": "Sri Lankan school in Colombo; official school website.",
+        "sourceUrl": "https://royalcollege.lk/"
+      },
+      {
+        "name": "Ananda College Colombo",
+        "url": "https://anandacollege.edu.lk/",
+        "description": "School website with institutional and school activity information.",
+        "sourceUrl": "https://anandacollege.edu.lk/"
+      },
+      {
+        "name": "Visakha Vidyalaya",
+        "url": "https://visakhavidyalaya.lk/",
+        "description": "Official website for Visakha Vidyalaya, Colombo.",
+        "sourceUrl": "https://visakhavidyalaya.lk/"
+      },
+      {
+        "name": "Trinity College Kandy",
+        "url": "https://trinitycollege.lk/",
+        "description": "Official website for Trinity College, Kandy.",
+        "sourceUrl": "https://trinitycollege.lk/"
+      }
+    ],
+    "companies": [
+      {
+        "name": "Dialog Axiata",
+        "url": "https://www.dialog.lk/",
+        "description": "Telecommunications and digital services business in Sri Lanka.",
+        "sourceUrl": "https://www.dialog.lk/"
+      },
+      {
+        "name": "John Keells Group",
+        "url": "https://www.keells.lk/",
+        "description": "Sri Lankan diversified business group.",
+        "sourceUrl": "https://www.keells.lk/"
+      },
+      {
+        "name": "Cargills (Ceylon) PLC",
+        "url": "https://www.cargillsceylon.com/",
+        "description": "Sri Lankan retail and food business.",
+        "sourceUrl": "https://www.cargillsceylon.com/"
+      },
+      {
+        "name": "Commercial Bank of Ceylon",
+        "url": "https://www.combank.lk/",
+        "description": "Sri Lankan commercial bank; institutional website.",
+        "sourceUrl": "https://www.combank.lk/"
+      },
+      {
+        "name": "Aitken Spence",
+        "url": "https://www.aitkenspence.lk/",
+        "description": "Sri Lankan diversified business group.",
+        "sourceUrl": "https://www.aitkenspence.lk/"
+      }
+    ],
+    "hotels": [
+      {
+        "name": "Cinnamon Grand Colombo",
+        "url": "https://www.cinnamonhotels.com/cinnamon-grand-colombo",
+        "description": "Hotel in Colombo, part of Cinnamon Hotels & Resorts.",
+        "sourceUrl": "https://www.cinnamonhotels.com/cinnamon-grand-colombo"
+      },
+      {
+        "name": "Jetwing Lighthouse",
+        "url": "https://www.jetwinghotels.com/jetwinglighthouse/",
+        "description": "Hotel in the Galle area, part of Jetwing Hotels.",
+        "sourceUrl": "https://www.jetwinghotels.com/jetwinglighthouse/"
+      },
+      {
+        "name": "Heritance Kandalama",
+        "url": "https://www.heritancehotels.com/kandalama/",
+        "description": "Hotel in the Dambulla area, part of Heritance Hotels & Resorts.",
+        "sourceUrl": "https://www.heritancehotels.com/kandalama/"
+      },
+      {
+        "name": "Galle Face Hotel",
+        "url": "https://gallefacehotel.com/",
+        "description": "Heritage hotel on the Colombo seafront.",
+        "sourceUrl": "https://gallefacehotel.com/"
+      }
+    ],
+    "restaurants": [
+      {
+        "name": "Ministry of Crab",
+        "url": "https://www.ministryofcrab.com/colombo/",
+        "description": "Seafood restaurant in Colombo.",
+        "sourceUrl": "https://www.ministryofcrab.com/colombo/"
+      },
+      {
+        "name": "Nihonbashi",
+        "url": "https://nihonbashi.lk/",
+        "description": "Japanese dining venue in Colombo.",
+        "sourceUrl": "https://nihonbashi.lk/"
+      },
+      {
+        "name": "Upali's by Nawaloka",
+        "url": "https://upalis.com/",
+        "description": "Sri Lankan cuisine restaurant in Colombo.",
+        "sourceUrl": "https://upalis.com/"
+      },
+      {
+        "name": "Café Kumbuk",
+        "url": "https://www.cafekumbuk.com/",
+        "description": "Café in Colombo with a focus on seasonal food.",
+        "sourceUrl": "https://www.cafekumbuk.com/"
+      },
+      {
+        "name": "Nuga Gama",
+        "url": "https://www.cinnamonhotels.com/cinnamon-grand-colombo/dine-with-us/nuga-gama",
+        "description": "Sri Lankan dining venue at Cinnamon Grand Colombo.",
+        "sourceUrl": "https://www.cinnamonhotels.com/cinnamon-grand-colombo/dine-with-us/nuga-gama"
+      }
+    ],
+    "apps": [
+      {
+        "name": "PickMe Sri Lanka",
+        "url": "https://apps.apple.com/lk/app/pickme-sri-lanka/id1000163961",
+        "description": "Ride-hailing and related services app available in Sri Lanka.",
+        "sourceUrl": "https://apps.apple.com/lk/app/pickme-sri-lanka/id1000163961"
+      },
+      {
+        "name": "Dialog Pay",
+        "url": "https://dialog.lk/dialog-pay",
+        "description": "Dialog Axiata's digital payment app and service.",
+        "sourceUrl": "https://dialog.lk/dialog-pay"
+      },
+      {
+        "name": "ComBank Q+",
+        "url": "https://www.combank.lk/services/combank-q-app",
+        "description": "Commercial Bank's QR payment app.",
+        "sourceUrl": "https://www.combank.lk/services/combank-q-app"
+      },
+      {
+        "name": "eChannelling",
+        "url": "https://www.echannelling.com/app-download",
+        "description": "Doctor appointment booking and medical channeling app.",
+        "sourceUrl": "https://www.echannelling.com/app-download"
+      },
+      {
+        "name": "MyDialog",
+        "url": "https://dialog.lk/bill-payment-methods",
+        "description": "Dialog mobile service account and bill payment app information.",
+        "sourceUrl": "https://dialog.lk/bill-payment-methods"
+      }
+    ],
+    "websites": [
+      {
+        "name": "Sri Lanka Tourism",
+        "url": "https://www.srilanka.travel/",
+        "description": "Public destination information on Sri Lanka's tourism website.",
+        "sourceUrl": "https://www.srilanka.travel/"
+      },
+      {
+        "name": "Sri Lanka Cricket",
+        "url": "https://srilankacricket.lk/",
+        "description": "Official Sri Lanka Cricket information and news.",
+        "sourceUrl": "https://srilankacricket.lk/"
+      },
+      {
+        "name": "University of Colombo",
+        "url": "https://cmb.ac.lk/",
+        "description": "Official university website with campus and academic information.",
+        "sourceUrl": "https://cmb.ac.lk/"
+      },
+      {
+        "name": "Dialog Axiata",
+        "url": "https://dialog.lk/",
+        "description": "Official telecom service and company website.",
+        "sourceUrl": "https://dialog.lk/"
+      },
+      {
+        "name": "Ministry of Higher Education",
+        "url": "https://www.mohe.gov.lk/",
+        "description": "Government information about higher education in Sri Lanka.",
+        "sourceUrl": "https://www.mohe.gov.lk/"
+      }
+    ]
+  }
+}
