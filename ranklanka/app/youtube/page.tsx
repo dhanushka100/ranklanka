@@ -67,7 +67,7 @@ export default async function Page(){
         <p>There is not yet enough reliable coverage to publish individual topic indexes.</p>}
       <p><Link href="/rankings/gaming">Sri Lankan gaming organisations directory →</Link> · <Link href="/blog">YouTube statistics guides →</Link></p>
     </section>
-    <section className="glass">
+    <section>
       <h2>Browse all discovered YouTube channels</h2>
       <p>Search the tracked channels by name, change sorting to views or videos, or choose how many results to display. The subscriber-rank column always uses subscriber counts; hidden counts are unranked.</p>
       <CreatorTable rows={rows}/>
