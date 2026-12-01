@@ -45,3 +45,11 @@ footer nav a{text-decoration:underline;text-underline-offset:3px}
   .history-chart{height:255px;padding:8px 0}
   .history-chart-wrap .filters button{flex:1 1 auto}
 }
+
+/* SEO-friendly server-rendered subscriber preview: readable without JavaScript. */
+.youtube-seo-top-list{list-style:decimal;margin:14px 0 20px;padding-left:26px;max-width:860px}
+.youtube-seo-top-list li{padding:9px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.youtube-seo-top-list li::marker{font-weight:800;color:var(--maroon)}
+.youtube-seo-top-list a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.youtube-seo-top-list span{display:block;color:var(--muted);font-size:13px}
+@media(min-width:650px){.youtube-seo-top-list li{display:list-item}.youtube-seo-top-list span{float:right;margin-left:16px}}

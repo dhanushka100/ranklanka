@@ -26,6 +26,46 @@
 - Existing Google HTML verification and IndexNow key files have been
   retained unchanged.
 
+## Verified Search Console baseline — 1 December 2026
+
+These are **first-party Google Search Console observations**, not estimates,
+search rankings, or proof of what will be indexed next.
+
+- Property: `https://ranklanka.vercel.app/`; connected through the verified
+  site-owner Google account in OpenSEO.
+- Performance window: **1–28 November 2026** (Search Console reporting lag).
+  The query and page reports returned **no rows**, and the date result for
+  November 28 recorded **0 clicks and 0 impressions**. This is too early to
+  infer click-through performance or meaningful keyword positions.
+- Google URL Inspection: `/` was **Submitted and indexed**; mobile crawl was
+  successful on **29 November 2026**, with the expected canonical home URL.
+- Inspection of `/youtube`, `/rankings`, `/rankings/universities`,
+  `/rankings/apps`, `/websites`, `/methodology`, `/blog` and
+  `/compare` showed **URL is unknown to Google** on 1 December. Unknown
+  means no indexed state is known to Search Console, **not** a site penalty.
+- `/status`, `/submit`, and `/websites/demo` are deliberately
+  `noindex` and should not be submitted for manual indexing.
+- The owner-submitted sitemap had **Success**, reporting 110 discovered URLs
+  as of **29 November 2026**. Discovered does not mean indexed.
+- The new YouTube hub contains a crawlable, source-grounded preview of the
+  highest public subscriber totals **within the currently discovered sample**,
+  niche links only when data exists, and explanations of caching and coverage.
+
+**Next owner-side checks:** Search Console → Pages once processing finishes;
+inspect `/youtube` and `/rankings` and use **Test Live URL** when necessary.
+A manual indexing request is optional and quota-limited. Do not keep
+resubmitting the sitemap or request indexing repeatedly; neither guarantees
+placement. Recheck clicks, indexed pages and user queries after Google has had
+time to crawl and report them.
+
+**Targeted opportunity:** OpenSEO's 1 December keyword research reported
+estimates of ~40 monthly Sri Lankan English searches for "most subscribed
+youtube channels in sri lanka" and ~30 for "top 10 youtubers in sri lanka."
+These are modeled query volumes, **not** visits to RankLanka. Content should
+target the intent without implying a verified national top 10 or top 100.
+
+---
+
 ## Search Console steps (requires owner access)
 
 1. Deploy the latest `main` branch and confirm it is healthy.
