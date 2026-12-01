@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import guides from '../../content/ai-guides.json';
 
 export const metadata={
   title:'RankLanka insights and guides',
@@ -31,6 +32,17 @@ export default function Page(){
       <h2>Why a channel may be missing</h2>
       <p>Discovery searches are limited, channels may not identify themselves as based in Sri Lanka, and the YouTube API may temporarily return incomplete results. Channels also sometimes hide their subscriber totals.</p>
       <p>RankLanka does not claim to publish a complete national census of creators. If you spot an omission, explore the <Link href="/methodology">methodology</Link> and check the official channel link on each creator profile.</p>
+    </section>
+    <section className="glass">
+      <h2>More practical guides</h2>
+      <p>Browse individual explainers about YouTube data and the limits of our directory.</p>
+      <div className="tiles">
+        {guides.map(guide=><article className="tile" key={guide.slug}>
+          <h3><Link href={'/blog/'+guide.slug}>{guide.title}</Link></h3>
+          <p>{guide.summary}</p>
+          <Link href={'/blog/'+guide.slug}>Read guide →</Link>
+        </article>)}
+      </div>
     </section>
     <section className="glass">
       <h2>About the website scoreboard</h2>
