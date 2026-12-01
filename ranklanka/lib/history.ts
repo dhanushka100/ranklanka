@@ -49,7 +49,7 @@ export async function saveDailySnapshots(rows:Creator[]):Promise<{state:'saved'|
   const key=process.env.SUPABASE_SERVICE_ROLE_KEY;
   if(!base||!key)return {state:'not_configured',count:0};
   const captured_on=new Date().toISOString().slice(0,10);
-  const payload=rows.filter(x=>validChannelId(x.id)).map(x=>({
+  const payload=rows.filter(x=>validChannelId(x.id)&&!x.cachedAt).map(x=>({
     channel_id:x.id,
     captured_on,
     subscriber_count:x.subscribers,
