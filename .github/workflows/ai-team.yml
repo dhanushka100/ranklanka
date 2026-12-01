@@ -136,6 +136,8 @@ jobs:
 
           context = context[:20000]
 
+          mission = Path("SITE_COMPLETION.md").read_text(encoding="utf-8")[:7000]
+
           rules = """
           You work for RankLanka, a Sri Lankan
           YouTube creator ranking website.
@@ -152,6 +154,10 @@ jobs:
           """
 
           agents = {
+              "Site Completion Agent":
+                  "Audit the existing routes and site against the completion brief. "
+                  "Propose three exact, high-value missing user-facing improvements "
+                  "with relevant file paths and acceptance tests.",
               "SEO Agent":
                   "Audit metadata, keywords, headings, "
                   "internal links and indexing opportunities.",
@@ -180,6 +186,7 @@ jobs:
 
               prompt = (
                   rules
+                  + "\nOwner-approved site completion brief:\n" + mission
                   + "\nYour role: " + agent
                   + "\nTask: " + task
                   + "\nRepository excerpts:\n"
@@ -204,6 +211,8 @@ jobs:
           ceo_prompt = (
               rules
               + "\nYou are the AI CEO."
+              + "\nPrioritize completing actual missing website content and functionality."
+              + "\nOwner-approved completion brief:\n" + mission
               + "\nReview the following agent reports."
               + "\nPrioritize the top five next actions."
               + "\nIdentify failed agents and risks."
