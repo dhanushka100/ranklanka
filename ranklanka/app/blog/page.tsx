@@ -54,7 +54,7 @@ export default function Page(){
     </section>
     <section className="glass">
       <h2>About the website scoreboard</h2>
-      <p>The separate <Link href="/websites">website leaderboard</Link> currently demonstrates a scoring interface using simulated inputs and histories. It is not a verified ranking of real websites and must not be used to compare real-world traffic.</p>
+      <p>The <Link href="/websites">Sri Lankan websites directory</Link> provides selected reference links, not popularity ranks. A separate <Link href="/websites/demo">demo scoreboard</Link> uses simulated inputs and histories; these are not verified traffic or performance figures for real websites.</p>
       <Link href="/methodology">Read how data and scores are handled →</Link>
     </section>
   </div>;
