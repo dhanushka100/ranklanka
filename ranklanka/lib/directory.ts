@@ -5,6 +5,8 @@ export type ReferenceListing={
   url:string;
   description:string;
   sourceUrl:string;
+  /** Optional editorial topic for navigation; never a popularity metric. */
+  topic?:string;
 };
 export type DirectoryListing=ReferenceListing&{origin:'editorial'|'approved'};
 
