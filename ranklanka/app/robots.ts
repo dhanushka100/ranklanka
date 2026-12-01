@@ -1,1 +1,14 @@
-import type {MetadataRoute} from 'next';export default function robots():MetadataRoute.Robots{const base=(process.env.NEXT_PUBLIC_SITE_URL||'https://ranklanka.vercel.app').replace(/\/$/,'');return {rules:{userAgent:'*',allow:'/',disallow:['/api/','/admin','/account']},sitemap:base+'/sitemap.xml'}}
+import type {MetadataRoute} from 'next';
+import {SITE_URL} from '../lib/seo';
+
+export default function robots():MetadataRoute.Robots{
+  return {
+    // Do not block pages with noindex metadata: crawlers must be able to see it.
+    rules:[{
+      userAgent:'*',
+      allow:'/',
+      disallow:['/api/']
+    }],
+    sitemap:SITE_URL+'/sitemap.xml'
+  };
+}

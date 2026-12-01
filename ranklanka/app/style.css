@@ -21,3 +21,13 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .directory-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:12px}
 .directory-links a{font-weight:700;text-decoration:underline;text-underline-offset:3px;color:var(--maroon)}
 @media(max-width:600px){.directory-grid{grid-template-columns:1fr}.directory-card{padding:16px}}
+
+/* SEO-friendly, accessible navigation paths and category copy. */
+.breadcrumbs{display:flex;flex:initial;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 18px;font-size:14px;color:var(--muted)}
+.breadcrumbs a{color:var(--maroon);text-decoration:underline;text-underline-offset:3px}
+.breadcrumbs span[aria-current=page]{font-weight:650;color:var(--fg);overflow-wrap:anywhere}
+footer nav{display:flex;flex:initial;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin:8px 0 14px}
+footer nav a{text-decoration:underline;text-underline-offset:3px}
+.directory-card h3 a{text-decoration:underline;text-underline-offset:3px}
+.glass h3{margin:16px 0 6px;font-size:18px;font-weight:750}
+@media(max-width:600px){.breadcrumbs{gap:6px;font-size:13px}footer nav{gap:10px 14px}}
