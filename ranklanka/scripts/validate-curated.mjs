@@ -31,12 +31,19 @@ for(const category of required){
       assert.ok(address.hostname.includes('.')&&!address.username&&!address.password,`${label}: invalid ${field}`);
     }
     if(category==='tiktok'||category==='facebook'){
-      const acceptedTopics=['News & media','Tourism','Education','Government'];
+      const acceptedTopics=['News & media','Tourism','Education','Government','Creators & entertainment','Business & brands'];
       assert.ok(acceptedTopics.includes(entry.topic),`${label}: social directory topic must be source-reviewed`);
       const expectedHost=category==='tiktok'?'tiktok.com':'facebook.com';
       const host=new URL(entry.url).hostname.toLowerCase();
       assert.ok(host===expectedHost||host==='www.'+expectedHost,`${label}: link must be on ${expectedHost}`);
       assert.ok(entry.sourceUrl!==entry.url,`${label}: editorial social link needs an independent cross-check location`);
+    }
+    if(category==='tiktok'||category==='facebook'){
+      const sourceHost=new URL(entry.sourceUrl).hostname.toLowerCase();
+      assert.ok(!sourceHost.endsWith('tiktok.com')&&!sourceHost.endsWith('facebook.com'),
+        `${label}: cross-check must be an independently published reference, not another social profile URL`);
+      assert.ok(!/guaranteed|most followed|number one|#1 followers/i.test(entry.description),
+        `${label}: avoid unsupported popularity claims`);
     }
     const name=entry.name.trim().toLocaleLowerCase();
     const url=entry.url.toLocaleLowerCase().replace(/\/$/,'');
