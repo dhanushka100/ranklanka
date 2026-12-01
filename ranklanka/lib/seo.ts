@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 
 export const SITE_NAME='RankLanka';
 export const SITE_URL=(process.env.NEXT_PUBLIC_SITE_URL||'https://ranklanka.vercel.app').replace(/\/$/,'');
-export const SITE_DESCRIPTION='Explore Sri Lankan YouTube creator statistics and curated directories for local websites, universities, apps, entertainment and more. Learn how each list is assembled.';
+export const SITE_DESCRIPTION='Sri Lankan YouTube creator statistics and sourced directories for websites, universities, apps, entertainment and more. Learn how our lists work.';
 
 export function pageMetadata(
   title:string,description:string,path:string,options:{index?:boolean;type?:'website'|'article'}={}

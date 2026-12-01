@@ -2,8 +2,8 @@ import Link from 'next/link';
 import {pageMetadata,structuredData,breadcrumbs} from '../../lib/seo';
 
 export const metadata=pageMetadata(
-  'RankLanka methodology — YouTube ranking and source transparency',
-  'Understand how RankLanka ranks Sri Lankan YouTube channels using public subscriber counts, labels estimated categories and separates factual directories from simulated website scores.',
+  'YouTube rankings and data methodology',
+  'How RankLanka discovers and ranks Sri Lankan YouTube channels, handles missing counts and separates source directories from simulated data.',
   '/methodology'
 );
 

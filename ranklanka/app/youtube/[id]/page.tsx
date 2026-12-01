@@ -1,5 +1,5 @@
 import {Share} from './share';
-import {creators} from '../../../lib/youtube';
+import {creators,creatorById} from '../../../lib/youtube';
 import {channelHistory} from '../../../lib/history';
 import {notFound} from 'next/navigation';
 import Link from 'next/link';
@@ -9,14 +9,25 @@ type Props={params:Promise<{id:string}>};
 
 export async function generateMetadata({params}:Props){
   const {id}=await params;
-  const creator=(await creators()).rows.find(x=>x.id===id);
-  if(!creator)return pageMetadata('Creator not found','Creator profile unavailable','/youtube',{index:false});
-  const title=creator.name+' — Sri Lankan YouTube subscribers and channel stats';
-  const description='See public YouTube subscriber, view and video figures for '+creator.name+
-    ' when available, plus available recorded snapshots. Channel categories are estimates.';
+  const {rows}=await creators();
+  const creator=rows.find(row=>row.id===id)??await creatorById(id);
+  if(!creator)return pageMetadata('Creator unavailable','Channel information unavailable','/youtube/'+id,{index:false});
+
+  const name=creator.name.trim().replace(/\s+/g,' ');
+  const duplicateName=rows.some(row=>row.id!==id&&row.name.trim().toLowerCase()===name.toLowerCase());
+  const discriminator=duplicateName?' ('+id.slice(-6)+')':'';
+  const suffix=' — YouTube Stats';
+  const maxName=Math.max(12,58-' | RankLanka'.length-suffix.length-discriminator.length);
+  const shortName=name.length>maxName?name.slice(0,maxName-1).trimEnd()+'…':name;
+  const title=shortName+suffix+discriminator;
+  const description=(
+    'Public YouTube subscriber, view and video statistics for '+name+'.'+
+    (duplicateName?' Channel ID: '+id+'.':'')+
+    ' Data from YouTube; numbers may be delayed.'
+  ).slice(0,158);
   const metadata=pageMetadata(title,description,'/youtube/'+id);
   if(creator.photo&&metadata.openGraph&&typeof metadata.openGraph==='object'){
-    metadata.openGraph={...metadata.openGraph,images:[{url:creator.photo,alt:creator.name+' channel image'}]};
+    metadata.openGraph={...metadata.openGraph,images:[{url:creator.photo,alt:name+' YouTube channel avatar'}]};
   }
   return metadata;
 }
@@ -24,7 +35,7 @@ export async function generateMetadata({params}:Props){
 export default async function Page({params}:Props){
   const {id}=await params;
   const {rows,status}=await creators();
-  const creator=rows.find(x=>x.id===id);
+  const creator=rows.find(x=>x.id===id)??await creatorById(id);
   if(!creator)notFound();
   const history=await channelHistory(creator.id);
   const first=history.find(x=>x.subscriber_count!==null);
@@ -45,6 +56,7 @@ export default async function Page({params}:Props){
         {creator.photo&&<img src={creator.photo} width={96} height={96} alt="" style={{borderRadius:'50%'}}/>}
         <h1>{creator.name}</h1>
         <p>Category: {creator.category} (automatic estimate, not verified)</p>
+        <p>YouTube channel ID: <code>{creator.id}</code></p>
         <Share id={creator.id} name={creator.name} subscribers={creator.subscribers}/>
         <p className="table-notice">{status}</p>
         <a href={'https://www.youtube.com/channel/'+creator.id} rel="noopener noreferrer" target="_blank">Visit the official YouTube channel ↗</a>
