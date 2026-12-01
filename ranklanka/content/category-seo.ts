@@ -5,8 +5,8 @@ export type CategorySeoGuide={
 export const categorySeo:Record<string,CategorySeoGuide>={
   "tiktok": {
     "title": "Sri Lankan TikTok Accounts and Creators",
-    "description": "Browse selected Sri Lankan TikTok profiles with source links. Find media, tourism and public-interest accounts without unverified follower rankings.",
-    "intro": "This reference directory collects TikTok accounts associated with Sri Lankan media and public-facing organisations. The links provide starting points for finding original short-form videos and checking whether a particular username is still in use.",
+    "description": "Find Sri Lankan TikTok profiles by topic: news, education and tourism, with original account links and published source references. No invented follower rankings.",
+    "intro": "Browse selected TikTok profiles for Sri Lankan news, tourism and education organisations. Each editorial account has a published cross-check source; use the topic filter to find an area of interest and verify that the platform username still points to the intended account.",
     "how": "Open the TikTok profile, compare the account details with a link published by the organisation, and check recent posts for relevance. Usernames and profile ownership can change, so a saved link alone is not proof of ongoing authenticity.",
     "limit": "No TikTok API follower figures or comparable engagement data are integrated into RankLanka. The entries are alphabetical reference links rather than a list of the most-followed Sri Lankan TikTok accounts.",
     "faq": [
@@ -22,8 +22,8 @@ export const categorySeo:Record<string,CategorySeoGuide>={
   },
   "facebook": {
     "title": "Sri Lankan Facebook Pages Directory",
-    "description": "Explore selected Facebook pages associated with Sri Lankan media and public organisations, with links and verification guidance.",
-    "intro": "Facebook is used by Sri Lankan news outlets, public bodies and organisations to publish announcements and community updates. This directory focuses on selected pages and where visitors can find the original publisher.",
+    "description": "Discover source-linked Sri Lankan Facebook pages for news, tourism, education and public organisations; filter by topic without invented follower rankings.",
+    "intro": "Find selected Sri Lankan Facebook pages for news, tourism, education and government information, with source links for cross-checking. Choose a topic or search by name. These entries are curated reference pages, not measured rankings or endorsements.",
     "how": "Use the source link alongside the page link before trusting an organisation's identity. Look for website cross-links, consistent branding and a recent history of posts rather than deciding solely from a page name.",
     "limit": "The directory does not receive live Facebook followers, likes, reach or other page analytics. It therefore cannot establish which Sri Lankan Facebook page is the biggest or most engaging.",
     "faq": [
