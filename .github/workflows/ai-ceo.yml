@@ -1,0 +1,93 @@
+name: RankLanka AI CEO
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 0,12 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  ai-ceo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run AI CEO
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+
+          key = os.environ["GEMINI_API_KEY"]
+          base = "https://generativelanguage.googleapis.com/v1beta/"
+
+          headers = {
+              "x-goog-api-key": key,
+              "Content-Type": "application/json"
+          }
+
+          req = urllib.request.Request(
+              base + "models", headers=headers
+          )
+
+          with urllib.request.urlopen(req) as res:
+              models = json.load(res)["models"]
+
+          available = [
+              m["name"] for m in models
+              if "generateContent" in
+              m.get("supportedGenerationMethods", [])
+              and "flash" in m["name"]
+              and "preview" not in m["name"]
+          ]
+
+          if not available:
+              raise RuntimeError("No suitable model found")
+
+          model = available[0]
+
+          prompt = """
+          You are the AI CEO of RankLanka,
+          a Sri Lankan YouTube ranking website.
+
+          Your goal is sustainable organic growth.
+
+          Create a daily action plan for:
+          1. SEO Agent
+          2. Data Agent
+          3. Research Agent
+          4. Developer Agent
+          5. QA Agent
+
+          Prioritize zero-cost improvements.
+          Do not invent traffic or subscriber data.
+          Write a practical daily report.
+          """
+
+          data = {
+              "contents": [
+                  {"parts": [{"text": prompt}]}
+              ]
+          }
+
+          req = urllib.request.Request(
+              base + model + ":generateContent",
+              data=json.dumps(data).encode(),
+              headers=headers
+          )
+
+          with urllib.request.urlopen(req) as res:
+              result = json.load(res)
+
+          report = result["candidates"][0]["content"]["parts"][0]["text"]
+
+          print(report)
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("# RankLanka AI CEO Report\n\n")
+              f.write(report)
+          PY
