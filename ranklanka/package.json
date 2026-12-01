@@ -8,7 +8,8 @@
     "start": "next start",
     "check:content": "node scripts/validate-curated.mjs",
     "test:youtube-urls": "node --experimental-strip-types scripts/test-youtube-urls.mjs",
-    "check:guides": "node scripts/validate-guides.mjs"
+    "check:guides": "node scripts/validate-guides.mjs",
+    "check:observed": "node scripts/check-observed-channels.mjs"
   },
   "dependencies": {
     "next": "^15.5.0",
