@@ -4,7 +4,8 @@ on:
   schedule:
     - cron: '30 3 * * 1'
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 jobs:
   propose:
     runs-on: ubuntu-latest
@@ -40,6 +41,22 @@ jobs:
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
               f.write('AI developer proposal generated. Review artifact manually before applying. No generated code executed or deployed.')
           PY
+      - name: Open proposal pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s ai-proposal/candidate.patch ]; then exit 0; fi
+          # Publish the patch as inert text, never execute generated code.
+          branch="ai-proposal/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          mkdir -p proposals
+          cp ai-proposal/candidate.patch "proposals/${GITHUB_RUN_ID}.patch.txt"
+          cp ai-proposal/proposal.json "proposals/${GITHUB_RUN_ID}.json"
+          git add proposals/
+          git -c user.name=ranklanka-ai -c user.email=ranklanka-ai@users.noreply.github.com commit -m "AI improvement proposal"
+          gh auth setup-git
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "AI improvement proposal ${GITHUB_RUN_ID}" --body "Review the proposed patch. This PR contains inert proposal files only; no generated application code has been applied."
       - uses: actions/upload-artifact@v4
         with:
           name: ai-developer-proposal
