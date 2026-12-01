@@ -1,63 +1,88 @@
 import {categories,categoryHref} from '../../../lib/categories';
+import {categorySeo} from '../../../content/category-seo';
 import {directoryReferences,combineDirectory,directoryReviewDate} from '../../../lib/directory';
 import {verifiedListings} from '../../../lib/listings';
+import {pageMetadata,structuredData,breadcrumbs,SITE_URL} from '../../../lib/seo';
 import {DirectoryGrid} from '../directory-grid';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
 
 type Props={params:Promise<{category:string}>};
-const descriptions:Record<string,string>={
-  tiktok:'Sri Lankan media and public-interest TikTok accounts with links to their social profiles.',
-  facebook:'Facebook pages associated with Sri Lankan organisations and media.',
-  instagram:'Sri Lankan sportspeople and public organisation Instagram accounts.',
-  gaming:'Sri Lankan esports organisations, gaming communities and competitions.',
-  celebrities:'Sri Lankan public figures, musicians and sports personalities with public profiles.',
-  music:'Sri Lankan singers, musicians, music producers and music organisations.',
-  sports:'Sri Lankan sporting bodies and official sources for sport information.',
-  universities:'Sri Lankan universities and their official academic information websites.',
-  schools:'Sri Lankan schools with institutional websites.',
-  companies:'Sri Lankan companies and official corporate information sources.',
-  hotels:'Hotels in Sri Lanka with links to their own property websites.',
-  restaurants:'Restaurants in Sri Lanka with links to their own official websites.',
-  apps:'Mobile apps and digital services offered to people in Sri Lanka.'
-};
+
 export function generateStaticParams(){
-  return categories.filter(([id])=>id!=='youtube'&&id!=='websites').map(([category])=>({category}));
+  return categories.filter(([id])=>id!=='youtube'&&id!=='websites')
+    .map(([category])=>({category}));
 }
+
 export async function generateMetadata({params}:Props){
   const {category}=await params;
-  const name=categories.find(([id])=>id===category)?.[1];
-  return {
-    title:name?`Sri Lanka ${name} directory`:'Directory',
-    description:descriptions[category]||'Browse Sri Lankan reference links on RankLanka.',
-    robots:{index:false,follow:true}
-  };
+  const guide=categorySeo[category];
+  if(!guide||category==='websites')return pageMetadata('Directory not found','', '/rankings',{index:false});
+  return pageMetadata(
+    guide.title,guide.description,'/rankings/'+category,
+    {index:directoryReferences(category).length>=3}
+  );
 }
+
 export default async function Page({params}:Props){
   const {category}=await params;
   const label=categories.find(([id])=>id===category)?.[1];
-  if(!label||category==='youtube'||category==='websites')notFound();
+  const guide=categorySeo[category];
+  if(!label||!guide||category==='youtube'||category==='websites')notFound();
   const references=directoryReferences(category);
   const approved=await verifiedListings(category);
   const items=combineDirectory(references,approved);
+  const pagePath='/rankings/'+category;
+  const jsonLd=[
+    breadcrumbs([
+      {name:'Home',path:'/'},
+      {name:'Directories',path:'/rankings'},
+      {name:label,path:pagePath}
+    ]),
+    {'@context':'https://schema.org','@type':'CollectionPage',
+      '@id':SITE_URL+pagePath+'#directory',
+      url:SITE_URL+pagePath,
+      name:guide.title,
+      description:guide.description,
+      inLanguage:'en',
+      isPartOf:{'@id':SITE_URL+'/#website'}}
+  ];
   return <div>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:structuredData(jsonLd)}}/>
+    <nav className="breadcrumbs" aria-label="Breadcrumb">
+      <Link href="/">Home</Link><span aria-hidden="true"> / </span>
+      <Link href="/rankings">Directories</Link><span aria-hidden="true"> / </span>
+      <span aria-current="page">{label}</span>
+    </nav>
     <p className="eyebrow">RANKLANKA · SRI LANKA DIRECTORY</p>
-    <h1>{label} in Sri Lanka</h1>
-    <p>{descriptions[category]}</p>
+    <h1>{guide.title}</h1>
+    <p>{guide.intro}</p>
     <section className="glass">
-      <h2>Browse {label.toLowerCase()}</h2>
-      <p className="table-notice"><strong>Not a measured ranking.</strong> These are curated reference links and approved community suggestions, not positions based on verified followers, traffic, popularity, revenue, school results or star ratings. Alphabetical order is for browsing only.</p>
-      <p>Editorial links last reviewed: {directoryReviewDate}. External accounts and websites can change after review. Always check the original source before relying on it.</p>
+      <h2>Browse {label.toLowerCase()} reference links</h2>
+      <p className="table-notice"><strong>Alphabetical directory, not a popularity ranking.</strong> These reference links and approved community suggestions are not positions based on verified followers, traffic, ratings or performance.</p>
+      <p>Last editorial source review: {directoryReviewDate}. External links and account ownership can change. Check the original source before relying on a listing.</p>
       <DirectoryGrid items={items}/>
       <Link className="cta" href={'/submit?category='+encodeURIComponent(category)}>Suggest another listing →</Link>
     </section>
     <section className="glass">
-      <h2>Explore other categories</h2>
+      <h2>How to use this Sri Lankan {label.toLowerCase()} directory</h2>
+      <p>{guide.how}</p>
+      <h2>What the list does not measure</h2>
+      <p>{guide.limit}</p>
+    </section>
+    <section className="glass">
+      <h2>Questions about {label.toLowerCase()}</h2>
+      {guide.faq.map(([question,answer])=><div key={question}>
+        <h3>{question}</h3><p>{answer}</p>
+      </div>)}
+    </section>
+    <section className="glass">
+      <h2>Explore more Sri Lankan directories</h2>
       <div className="filters">
         {categories.filter(([id])=>id!==category).map(([id,name])=>
           <Link key={id} href={categoryHref(id)}>{name} →</Link>)}
       </div>
-      <p>RankLanka publishes numerical ranks only where comparable statistics and transparent methods are available. <Link href="/methodology">Read our methodology</Link>.</p>
+      <p>We assign numerical rankings only when comparable statistics and a transparent method exist. <Link href="/methodology">Read our methodology</Link>.</p>
     </section>
   </div>;
 }
