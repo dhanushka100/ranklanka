@@ -229,3 +229,23 @@ The expected public INSERT privilege is false. The catalog contains only
 data stored after a successful scheduled API refresh; no backfill is attempted.
 
 ---
+
+
+### Recovery hints from previously accessible RankLanka profiles
+
+The file `content/previously-observed-channel-ids.json` contains **28 channel
+IDs** from the OpenSEO audit of RankLanka creator pages that returned HTTP
+200 on 1 December 2026. This is an evidence-backed discovery hint list,
+**not** an assertion that these channels still exist, are owned by a
+particular person, or belong in a national ranking. Each candidate is
+queried via official `channels.list`; it joins the public ranking **only**
+when current YouTube `snippet.country === 'LK'`, or if separately seeded
+or approved by an editor. No subscriber counts or historic dates are
+hardcoded. Any invalid or unavailable ID is simply omitted.
+
+The hints are independent of new `search.list` discovery and can help
+restore source-verified creator pages to the sitemap while the persistent
+catalog is being populated by the next authenticated cron. Add more
+historical IDs only if their source is verifiable; never bypass the
+country/provenance check to inflate the number of ranked channels.
+
