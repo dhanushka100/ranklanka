@@ -1,0 +1,106 @@
+name: RankLanka AI Editorial
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 3 * * 3'
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  draft-guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Draft a data-only evergreen guide
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json,os,re,urllib.request
+          from pathlib import Path
+          source=Path('ranklanka/content/ai-guides.json')
+          guides=json.loads(source.read_text(encoding='utf-8'))
+          if not isinstance(guides,list):
+              raise ValueError('Invalid guide database')
+          topics=[
+              ('reading-youtube-video-counts','How to interpret YouTube video totals'),
+              ('what-total-channel-views-mean','What cumulative YouTube views can and cannot tell you'),
+              ('comparing-channels-fairly','Fair ways to compare two Sri Lankan YouTube channels'),
+              ('why-creator-categories-are-estimates','Why automated creator categories need human judgment'),
+              ('understanding-creator-search-results','Why a channel may be missing from creator search'),
+              ('choosing-useful-youtube-metrics','Choosing useful public metrics for creator research')
+          ]
+          existing={g['slug'] for g in guides}
+          selected=next(((slug,topic) for slug,topic in topics if slug not in existing),None)
+          if not selected:
+              print('All planned guides have been proposed; nothing to create.')
+              raise SystemExit(0)
+          slug,topic=selected
+          prompt=(
+              'Write one concise, evergreen, factual English guide for the RankLanka Sri Lankan '
+              'YouTube creator index. Topic: '+topic+'. '
+              'Do not invent statistics, specific channels, dates, product claims, official endorsements, '
+              'growth rates or live data. Explain uncertainty and limitations. '
+              'Only general educational information; no promotional links or HTML. '
+              'Return only JSON with exact structure: '
+              '{"title":"...","summary":"...","sections":[{"heading":"...","paragraphs":["...","..."]},'
+              '{"heading":"...","paragraphs":["...","..."]}]}. '
+              'Use two sections and exactly two informative paragraphs per section. '
+              'Avoid all numeric claims.'
+          )
+          payload={'contents':[{'parts':[{'text':prompt}]}],
+                   'generationConfig':{'responseMimeType':'application/json','maxOutputTokens':2200}}
+          req=urllib.request.Request(
+              'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent',
+              data=json.dumps(payload).encode('utf-8'),
+              headers={'x-goog-api-key':os.environ['GEMINI_API_KEY'],'Content-Type':'application/json'})
+          with urllib.request.urlopen(req,timeout=60) as response:
+              data=json.load(response)
+          body=''.join(part.get('text','') for part in data['candidates'][0]['content']['parts'] if not part.get('thought'))
+          proposed=json.loads(body)
+          def safe_text(value,minimum,maximum):
+              if not isinstance(value,str) or not minimum<=len(value)<=maximum:
+                  raise ValueError('Invalid text length')
+              if any(part in value.lower() for part in ('<','>','http://','https://','```')):
+                  raise ValueError('Unsafe article text')
+              if re.search(r'\d',value):
+                  raise ValueError('Potentially unverified numeric claim')
+              return value.strip()
+          title=safe_text(proposed.get('title'),20,100)
+          summary=safe_text(proposed.get('summary'),60,280)
+          sections=proposed.get('sections')
+          if not isinstance(sections,list) or len(sections)!=2:
+              raise ValueError('Expected exactly two sections')
+          safe_sections=[]
+          for section in sections:
+              heading=safe_text(section.get('heading'),10,100)
+              paragraphs=section.get('paragraphs')
+              if not isinstance(paragraphs,list) or len(paragraphs)!=2:
+                  raise ValueError('Expected two paragraphs per section')
+              safe_sections.append({'heading':heading,'paragraphs':[safe_text(p,90,600) for p in paragraphs]})
+          guides.append({'slug':slug,'title':title,'summary':summary,'sections':safe_sections})
+          source.write_text(json.dumps(guides,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+          Path('guide-created.txt').write_text(slug,encoding='utf-8')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as output:
+              output.write('Drafted guide **'+title+'** as JSON only. A human must review the article before merge.\n')
+          PY
+      - name: Open guide review PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s guide-created.txt ]; then exit 0; fi
+          branch="ai-guide/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          git add ranklanka/content/ai-guides.json
+          git -c user.name=ranklanka-ai -c user.email=ranklanka-ai@users.noreply.github.com commit -m "Propose new RankLanka creator guide"
+          gh auth setup-git
+          git push origin "$branch"
+          if gh pr create --base main --head "$branch" --title "AI editorial guide: $(cat guide-created.txt)" --body "AI-generated educational guide in JSON only. Human fact-check and review are required. No application code is AI-generated, and there is no auto-merge."; then
+            echo "Guide review PR opened." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::PR creation was blocked; proposal branch was saved."
+            echo "Create PR manually: https://github.com/${GITHUB_REPOSITORY}/compare/main...${branch}?expand=1" >> "$GITHUB_STEP_SUMMARY"
+          fi
