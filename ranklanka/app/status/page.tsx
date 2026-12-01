@@ -39,7 +39,7 @@ async function latestSnapshot():Promise<SnapshotStatus>{
     const record=rows[0];
     if(!record||typeof record!=='object')return {state:'unavailable'};
     const date=(record as Record<string,unknown>).captured_on;
-    if(typeof date!=='string'||!/^\\d{4}-\\d{2}-\\d{2}$/.test(date))
+    if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date))
       return {state:'unavailable'};
     return {state:'recorded',date};
   }catch{
