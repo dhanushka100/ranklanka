@@ -41,19 +41,20 @@ export function HistoryCharts({history}:{history:ChannelSnapshot[]}){
     const daily=prior&&followingDay(prior.captured_on,day.captured_on);
     return {
       ...day,
-      subscriber_change:daily&&day.subscriber_count!==null&&prior.subscriber_count!==null
+      subscriber_change:daily&&prior!==null&&day.subscriber_count!==null&&prior.subscriber_count!==null
         ?day.subscriber_count-prior.subscriber_count:null,
-      view_change:daily&&day.view_count!==null&&prior.view_count!==null
+      view_change:daily&&prior!==null&&day.view_count!==null&&prior.view_count!==null
         ?day.view_count-prior.view_count:null,
-      video_change:daily&&day.video_count!==null&&prior.video_count!==null
+      video_change:daily&&prior!==null&&day.video_count!==null&&prior.video_count!==null
         ?day.video_count-prior.video_count:null,
     };
   }),[history]);
-  const changeKey={
+  const changeKeys:Record<Metric,'subscriber_change'|'view_change'|'video_change'>={
     subscriber_count:'subscriber_change',
     view_count:'view_change',
     video_count:'video_change'
-  }[metric];
+  };
+  const changeKey=changeKeys[metric];
   const chosenKey=mode==='total'?metric:changeKey;
   const actualValues=data.map(x=>x[metric]).filter((x):x is number=>typeof x==='number');
   const hasChanges=data.some(x=>typeof x[changeKey]==='number');
