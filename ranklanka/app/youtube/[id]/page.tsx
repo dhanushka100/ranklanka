@@ -62,7 +62,7 @@ export default async function Page({params}:Props){
         <p>YouTube channel ID: <code>{creator.id}</code></p>
         <Share id={creator.id} name={creator.name} subscribers={creator.subscribers}/>
         <p className="table-notice">{status}</p>
-        {creator.cachedAt&&<p className="table-notice"><strong>Stored historical observation:</strong> last verified {creator.cachedAt.replace('T',' ').slice(0,16)} UTC. These counts are cached, not a current YouTube API reading.</p>
+        {creator.cachedAt&&<p className="table-notice"><strong>Stored historical observation:</strong> last verified {creator.cachedAt.replace('T',' ').slice(0,16)} UTC. These counts are cached, not a current YouTube API reading.</p>}
         <a href={'https://www.youtube.com/channel/'+creator.id} rel="noopener noreferrer" target="_blank">Visit the official YouTube channel ↗</a>
       </div>
     </section>
