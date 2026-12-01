@@ -8,23 +8,32 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ranklanka-ai-ceo
+  cancel-in-progress: false
+
 jobs:
   ai-ceo:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
-      - name: Run AI CEO
+      - name: Run RankLanka AI CEO
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 - <<'PY'
           import os
           import json
+          import time
           import urllib.request
           import urllib.error
 
-          key = os.environ["GEMINI_API_KEY"]
+          key = os.environ.get("GEMINI_API_KEY")
+
+          if not key:
+              raise RuntimeError("GEMINI_API_KEY is missing")
+
           base = "https://generativelanguage.googleapis.com/v1beta/"
 
           headers = {
@@ -32,34 +41,37 @@ jobs:
               "Content-Type": "application/json"
           }
 
-          prompt = """
-          You are the AI CEO of RankLanka.
-          RankLanka is a Sri Lankan YouTube ranking website.
+          def request(path, payload=None):
+              data = None
 
-          Create a daily growth plan for:
-          1. SEO Agent
-          2. Data Agent
-          3. Research Agent
-          4. Developer Agent
-          5. QA Agent
+              if payload is not None:
+                  data = json.dumps(payload).encode()
 
-          Focus on free tools and organic growth.
-          Never invent statistics.
-          Write the report in simple English.
-          """
+              req = urllib.request.Request(
+                  base + path,
+                  data=data,
+                  headers=headers
+              )
 
-          data = json.dumps({
-              "contents": [
-                  {"parts": [{"text": prompt}]}
-              ]
-          }).encode()
+              with urllib.request.urlopen(req, timeout=40) as res:
+                  return json.load(res)
 
-          req = urllib.request.Request(
-              base + "models", headers=headers
-          )
+          print("Starting RankLanka AI CEO")
 
-          with urllib.request.urlopen(req, timeout=30) as res:
-              models = json.load(res)["models"]
+          models = []
+          page = "models?pageSize=100"
+
+          while page:
+              result = request(page)
+              models.extend(result.get("models", []))
+
+              token = result.get("nextPageToken")
+
+              if token:
+                  from urllib.parse import quote
+                  page = "models?pageSize=100&pageToken=" + quote(token)
+              else:
+                  page = None
 
           available = [
               m["name"] for m in models
@@ -67,49 +79,176 @@ jobs:
               m.get("supportedGenerationMethods", [])
               and "flash" in m["name"]
               and not any(x in m["name"] for x in [
-                  "preview", "image", "tts",
-                  "audio", "robotics", "live"
+                  "image", "audio", "tts",
+                  "robotics", "live", "preview"
               ])
           ]
 
-          report = None
-
-          for model in available[:5]:
-              print("Testing model:", model)
-
-              req = urllib.request.Request(
-                  base + model + ":generateContent",
-                  data=data,
-                  headers=headers
+          available.sort(
+              key=lambda m: (
+                  "lite" not in m,
+                  "latest" not in m
               )
+          )
 
-              try:
-                  with urllib.request.urlopen(req, timeout=60) as res:
-                      result = json.load(res)
+          print("Available models:", available)
 
-                  parts = result["candidates"][0]["content"]["parts"]
-                  report = "\n".join(
-                      p["text"] for p in parts
-                      if "text" in p and not p.get("thought")
-                  )
+          prompt = """
+          You are the AI CEO of RankLanka.
 
-                  if report:
-                      print("Successful model:", model)
+          Website:
+          https://ranklanka.vercel.app
+
+          RankLanka is a Sri Lankan YouTube
+          creator ranking website.
+
+          Your mission is sustainable organic growth
+          with zero additional spending.
+
+          Prepare an action plan for these agents:
+
+          1. SEO Agent
+          Find keyword and SEO opportunities.
+
+          2. Data Agent
+          Plan accurate YouTube statistics updates.
+
+          3. Research Agent
+          Suggest ways to discover Sri Lankan creators.
+
+          4. Developer Agent
+          Recommend useful website improvements.
+
+          5. QA Agent
+          Plan checks for bugs and inaccurate data.
+
+          Include:
+          - Today's priorities
+          - Tasks for each agent
+          - SEO opportunities
+          - Technical improvements
+          - Expected benefits
+          - Risks and quality checks
+
+          Do not invent subscriber counts,
+          traffic, revenue or completed work.
+
+          You have not inspected live website data.
+          Clearly identify recommendations as proposals.
+
+          Write a practical report in simple English.
+          """
+
+          payload = {
+              "contents": [
+                  {
+                      "parts": [
+                          {"text": prompt}
+                      ]
+                  }
+              ],
+              "generationConfig": {
+                  "maxOutputTokens": 4096
+              }
+          }
+
+          report = None
+          used_model = None
+          deadline = time.monotonic() + 420
+
+          for model in available:
+
+              if time.monotonic() > deadline:
+                  break
+
+              print("Trying:", model)
+
+              for attempt in range(2):
+
+                  if time.monotonic() > deadline:
                       break
 
-              except urllib.error.HTTPError as e:
-                  print("API Error:", e.code)
-                  if e.code == 429:
-                      raise RuntimeError("API quota exceeded")
-                  if e.code not in (400, 404):
+                  try:
+                      result = request(
+                          model + ":generateContent",
+                          payload
+                      )
+
+                      candidates = result.get(
+                          "candidates", []
+                      )
+
+                      if not candidates:
+                          print("No response candidates")
+                          break
+
+                      parts = candidates[0].get(
+                          "content", {}
+                      ).get("parts", [])
+
+                      report = "\n".join(
+                          p["text"] for p in parts
+                          if "text" in p
+                          and not p.get("thought")
+                      ).strip()
+
+                      if report:
+                          used_model = model
+                          break
+
+                  except urllib.error.HTTPError as e:
+
+                      print("HTTP Error:", e.code)
+
+                      if e.code in (401, 403):
+                          raise RuntimeError(
+                              "API authentication or permission error"
+                          )
+
+                      if e.code in (400, 404, 429):
+                          print("Trying another model")
+                          break
+
+                      if e.code in (500, 502, 503, 504):
+                          print("Temporary server error")
+                          if attempt == 0:
+                              time.sleep(10)
+                          continue
+
                       raise
 
-          if not report:
-              raise RuntimeError("No working Gemini model found")
+                  except (urllib.error.URLError, TimeoutError):
+                      print("Connection error")
+                      if attempt == 0:
+                          time.sleep(10)
 
+              if report:
+                  break
+
+          if not report:
+
+              with open(
+                  os.environ["GITHUB_STEP_SUMMARY"],
+                  "a"
+              ) as f:
+                  f.write("# RankLanka AI CEO\n\n")
+                  f.write("No Gemini model was available. ")
+                  f.write("Check API quotas and logs.\n")
+
+              raise RuntimeError(
+                  "All available Gemini models failed"
+              )
+
+          print("Successful model:", used_model)
           print(report)
 
-          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+          with open(
+              os.environ["GITHUB_STEP_SUMMARY"],
+              "a"
+          ) as f:
               f.write("# RankLanka AI CEO Report\n\n")
+              f.write("Model: " + used_model + "\n\n")
               f.write(report)
+
+          print("RankLanka AI CEO completed successfully")
           PY
