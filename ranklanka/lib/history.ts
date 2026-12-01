@@ -1,4 +1,5 @@
 import type {Creator} from './youtube';
+import {supabaseApiHeaders} from './supabase-headers';
 
 export type ChannelSnapshot={
   captured_on:string;
@@ -23,7 +24,7 @@ export async function channelHistory(channelId:string):Promise<ChannelSnapshot[]
       limit:'30'
     }).toString();
     const response=await fetch(url,{
-      headers:{apikey:key,Authorization:'Bearer '+key},
+      headers:supabaseApiHeaders(key),
       next:{revalidate:3600},
       signal:AbortSignal.timeout(7000)
     });
@@ -62,8 +63,7 @@ export async function saveDailySnapshots(rows:Creator[]):Promise<{state:'saved'|
     const result=await fetch(url,{
       method:'POST',
       headers:{
-        apikey:key,
-        Authorization:'Bearer '+key,
+        ...supabaseApiHeaders(key),
         'Content-Type':'application/json',
         Prefer:'resolution=merge-duplicates,return=minimal'
       },
