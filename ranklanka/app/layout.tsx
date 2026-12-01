@@ -1,7 +1,7 @@
 import {Analytics} from '@vercel/analytics/next';
 import './style.css';
 import type {Metadata} from 'next';
-import {Shell} from './ui';
+import {Shell} from './shell';
 import {SITE_DESCRIPTION,SITE_NAME,SITE_URL,structuredData} from '../lib/seo';
 
 export const metadata:Metadata={
