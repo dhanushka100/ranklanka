@@ -1,0 +1,6 @@
+{
+  "path": "ranklanka/app/youtube/[id]/page.tsx",
+  "old": "<h1>{x.name}</h1>",
+  "new": "<h1 tabIndex={-1}>{x.name}</h1>",
+  "reason": "Improve accessibility by allowing focus to be programmatically managed or skipped to main heading content properly."
+}
