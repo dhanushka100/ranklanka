@@ -11,6 +11,7 @@ permissions:
 jobs:
   ai-ceo:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Run AI CEO
@@ -21,6 +22,7 @@ jobs:
           import os
           import json
           import urllib.request
+          import urllib.error
 
           key = os.environ["GEMINI_API_KEY"]
           base = "https://generativelanguage.googleapis.com/v1beta/"
@@ -30,11 +32,33 @@ jobs:
               "Content-Type": "application/json"
           }
 
+          prompt = """
+          You are the AI CEO of RankLanka.
+          RankLanka is a Sri Lankan YouTube ranking website.
+
+          Create a daily growth plan for:
+          1. SEO Agent
+          2. Data Agent
+          3. Research Agent
+          4. Developer Agent
+          5. QA Agent
+
+          Focus on free tools and organic growth.
+          Never invent statistics.
+          Write the report in simple English.
+          """
+
+          data = json.dumps({
+              "contents": [
+                  {"parts": [{"text": prompt}]}
+              ]
+          }).encode()
+
           req = urllib.request.Request(
               base + "models", headers=headers
           )
 
-          with urllib.request.urlopen(req) as res:
+          with urllib.request.urlopen(req, timeout=30) as res:
               models = json.load(res)["models"]
 
           available = [
@@ -42,48 +66,46 @@ jobs:
               if "generateContent" in
               m.get("supportedGenerationMethods", [])
               and "flash" in m["name"]
-              and "preview" not in m["name"]
+              and not any(x in m["name"] for x in [
+                  "preview", "image", "tts",
+                  "audio", "robotics", "live"
+              ])
           ]
 
-          if not available:
-              raise RuntimeError("No suitable model found")
+          report = None
 
-          model = available[0]
+          for model in available[:5]:
+              print("Testing model:", model)
 
-          prompt = """
-          You are the AI CEO of RankLanka,
-          a Sri Lankan YouTube ranking website.
+              req = urllib.request.Request(
+                  base + model + ":generateContent",
+                  data=data,
+                  headers=headers
+              )
 
-          Your goal is sustainable organic growth.
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as res:
+                      result = json.load(res)
 
-          Create a daily action plan for:
-          1. SEO Agent
-          2. Data Agent
-          3. Research Agent
-          4. Developer Agent
-          5. QA Agent
+                  parts = result["candidates"][0]["content"]["parts"]
+                  report = "\n".join(
+                      p["text"] for p in parts
+                      if "text" in p and not p.get("thought")
+                  )
 
-          Prioritize zero-cost improvements.
-          Do not invent traffic or subscriber data.
-          Write a practical daily report.
-          """
+                  if report:
+                      print("Successful model:", model)
+                      break
 
-          data = {
-              "contents": [
-                  {"parts": [{"text": prompt}]}
-              ]
-          }
+              except urllib.error.HTTPError as e:
+                  print("API Error:", e.code)
+                  if e.code == 429:
+                      raise RuntimeError("API quota exceeded")
+                  if e.code not in (400, 404):
+                      raise
 
-          req = urllib.request.Request(
-              base + model + ":generateContent",
-              data=json.dumps(data).encode(),
-              headers=headers
-          )
-
-          with urllib.request.urlopen(req) as res:
-              result = json.load(res)
-
-          report = result["candidates"][0]["content"]["parts"][0]["text"]
+          if not report:
+              raise RuntimeError("No working Gemini model found")
 
           print(report)
 
