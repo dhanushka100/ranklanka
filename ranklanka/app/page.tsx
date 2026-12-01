@@ -1,4 +1,4 @@
-import {Home} from './ui';
+import {Home} from './home';
 import {creators} from '../lib/youtube';
 import {directoryCounts} from '../lib/directory';
 import {pageMetadata} from '../lib/seo';
