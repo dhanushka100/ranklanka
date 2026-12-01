@@ -33,7 +33,7 @@ export default async function Page(){
     </section>
     <section className="glass">
       <h2>Explore Sri Lankan source directories</h2>
-      <p>Browse a selection of reference links for <Link href="/rankings/universities">universities</Link>, <Link href="/rankings/schools">schools</Link>, <Link href="/rankings/companies">companies</Link>, <Link href="/rankings/gaming">gaming</Link>, <Link href="/rankings/music">music</Link>, <Link href="/rankings/hotels">hotels</Link> and <Link href="/rankings/restaurants">restaurants</Link>. These directories do not invent social followers, ratings or traffic statistics.</p>
+      <p>Browse selected public <Link href="/rankings/tiktok">TikTok accounts</Link> and <Link href="/rankings/facebook">Facebook pages</Link>, plus reference links for <Link href="/rankings/universities">universities</Link>, <Link href="/rankings/schools">schools</Link>, <Link href="/rankings/companies">companies</Link>, <Link href="/rankings/gaming">gaming</Link>, <Link href="/rankings/music">music</Link>, <Link href="/rankings/hotels">hotels</Link> and <Link href="/rankings/restaurants">restaurants</Link>. These directories do not invent social followers, ratings or traffic statistics.</p>
       <Link href="/rankings">Explore all categories →</Link>
     </section>
   </>;
