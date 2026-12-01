@@ -1,1 +1,21 @@
-import {categories} from '../../lib/categories';import {Submission} from './ui';export const metadata={title:'Suggest a listing',robots:{index:false}};export default function Page(){return <><h1>Suggest a listing</h1><Submission categories={categories.map(([id,name])=>({id,name}))}/></>}
+import Link from 'next/link';
+import {categories} from '../../lib/categories';
+import {pageMetadata} from '../../lib/seo';
+import {Submission} from './ui';
+
+export const metadata=pageMetadata(
+  'Suggest a Sri Lankan directory listing',
+  'Suggest a new Sri Lankan channel, organisation, business or digital service for source review and moderation.',
+  '/submit',
+  {index:false}
+);
+
+export default function Page(){
+  return <div>
+    <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true"> / </span><Link href="/rankings">Directories</Link><span aria-hidden="true"> / </span><span aria-current="page">Suggest listing</span></nav>
+    <h1>Suggest a Sri Lankan directory listing</h1>
+    <p>Recommend an original source for editorial review. Submitting a listing does not guarantee publication or a numerical rank.</p>
+    <Submission categories={categories.map(([id,name])=>({id,name}))}/>
+    <p><Link href="/rankings">Browse existing categories →</Link></p>
+  </div>;
+}
