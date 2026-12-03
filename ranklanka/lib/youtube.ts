@@ -2,6 +2,7 @@ import {classify} from './creator-categories';
 import {verifiedListings} from './listings';
 import {parseYouTubeProfile} from './youtube-profile-url';
 import {cachedCreators} from './youtube-catalog';
+import {youtubeFetchCache} from './youtube-fetch-cache';
 import observedCandidates from '../content/previously-observed-channel-ids.json';
 
 export type Creator={
@@ -18,12 +19,12 @@ const queries=[
 ];
 
 async function request(
-  path:string,params:Record<string,string>,key:string,seconds:number
+  path:string,params:Record<string,string>,key:string,seconds:number,fresh=false
 ){
   const url=new URL('https://www.googleapis.com/youtube/v3/'+path);
   url.search=new URLSearchParams({...params,key}).toString();
   const response=await fetch(url,{
-    next:{revalidate:seconds},
+    ...youtubeFetchCache(seconds,fresh),
     signal:AbortSignal.timeout(8000)
   });
   if(!response.ok){
@@ -142,7 +143,7 @@ export async function creators(options:{discover?:boolean}={}):Promise<{rows:Cre
     try{
       const data=await request('channels',{
         part:'snippet,statistics',id:batch.join(',')
-      },key,3600);
+      },key,3600,options.discover===true);
       for(const channel of data.items||[]){
         if(!valid(channel.id)||!channel.snippet)continue;
         // Unreviewed candidates must independently declare Sri Lanka in
