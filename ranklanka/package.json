@@ -9,7 +9,8 @@
     "check:content": "node scripts/validate-curated.mjs",
     "test:youtube-urls": "node --experimental-strip-types scripts/test-youtube-urls.mjs",
     "check:guides": "node scripts/validate-guides.mjs",
-    "check:observed": "node scripts/check-observed-channels.mjs"
+    "check:observed": "node scripts/check-observed-channels.mjs",
+    "test:youtube-fetch-cache": "node --experimental-strip-types scripts/test-youtube-fetch-cache.mjs"
   },
   "dependencies": {
     "next": "^15.5.0",
