@@ -25,9 +25,28 @@ export async function POST(req:Request){
     if(!req.headers.get('content-type')?.includes('application/json'))return Response.json({message:'Expected JSON.'},{status:415});
     const size=Number(req.headers.get('content-length'));
     if(Number.isFinite(size)&&size>8192)return Response.json({message:'Submission too large.'},{status:413});
-    const raw=await req.text();
-    if(raw.length>8192)return Response.json({message:'Submission too large.'},{status:413});
-    const x=JSON.parse(raw);
+    // Enforce the byte limit even for chunked requests or missing Content-Length.
+    const reader=req.body?.getReader();
+    if(!reader)return Response.json({message:'Invalid submission.'},{status:400});
+    const decoder=new TextDecoder();
+    let raw='', bytes=0;
+    try{
+      while(true){
+        const {done,value}=await reader.read();
+        if(done)break;
+        bytes+=value.byteLength;
+        if(bytes>8192){
+          await reader.cancel().catch(()=>{});
+          return Response.json({message:'Submission too large.'},{status:413});
+        }
+        raw+=decoder.decode(value,{stream:true});
+      }
+      raw+=decoder.decode();
+    }finally{reader.releaseLock();}
+    let x;
+    try{x=JSON.parse(raw);}catch{
+      return Response.json({message:'Invalid JSON.'},{status:400});
+    }
     if(!x||typeof x!=='object')return Response.json({message:'Invalid submission.'},{status:400});
     // A hidden field discourages simple automated submissions; it is not a replacement for rate limiting.
     if(x.website)return Response.json({message:'Received for review.'},{status:202});
@@ -82,6 +101,6 @@ export async function POST(req:Request){
     }
     return Response.json({message:'Submitted for moderation. This does not guarantee publication.'},{status:201});
   }catch{
-    return Response.json({message:'Unable to process the submission right now.'},{status:400});
+    return Response.json({message:'Submission service is currently unavailable.'},{status:503});
   }
 }
