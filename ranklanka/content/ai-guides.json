@@ -110,5 +110,26 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "reading-youtube-video-counts",
+    "title": "How to Interpret YouTube Video Totals on RankLanka",
+    "summary": "A guide on understanding cumulative video output metrics for Sri Lankan channels on the RankLanka index, focusing on context, limitations, and data interpretation.",
+    "sections": [
+      {
+        "heading": "Understanding Cumulative Video Counts",
+        "paragraphs": [
+          "The total number of videos published by a channel represents its cumulative output over the lifetime of the account, rather than a measure of current activity or consistent publishing habits. A high video count indicates a long history of content creation, but it does not inherently reflect viewer engagement, subscriber loyalty, or the overall quality of the material produced.",
+          "When analyzing these totals within the Sri Lankan creator landscape, it is essential to consider the diverse content formats creators employ. Channels producing short clips, daily vlogs, or frequent updates naturally accumulate higher video totals than creators focusing on heavily produced, long-form documentaries or cinematic projects."
+        ]
+      },
+      {
+        "heading": "Uncertainty and Data Limitations",
+        "paragraphs": [
+          "Video totals displayed on creator indexes are subject to fluctuations due to content management decisions made by channel owners, such as deleting, unlisting, or archiving older uploads. Consequently, snapshot metrics may not always align with historical output, introducing a degree of variance when comparing channels over extended timeframes.",
+          "Relying solely on total video counts can lead to incomplete conclusions regarding channel performance or audience reach. Viewers and analysts should evaluate video totals alongside other engagement indicators to gain a comprehensive understanding of a creator's presence on the platform."
+        ]
+      }
+    ]
   }
 ]
