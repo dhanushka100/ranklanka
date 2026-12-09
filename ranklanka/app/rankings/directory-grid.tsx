@@ -35,7 +35,7 @@ export function DirectoryGrid({items,category}:{items:DirectoryListing[];categor
         <option value="">All topics</option>
         {topics.map(value=><option key={value} value={value}>{value}</option>)}
       </select>}
-      {(query||topic)&&<button type="button" onClick={clear}>Clear filters</button>}
+      {(query||topic)&&<button aria-label="Clear search filters" type="button" onClick={clear}>Clear filters</button>}
     </div>
     <p role="status" aria-live="polite">{filtered.length} of {items.length} reference listing{items.length===1?'':'s'} shown · alphabetical order, not a popularity ranking</p>
     <div className="directory-grid">

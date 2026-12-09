@@ -1,0 +1,6 @@
+{
+  "path": "ranklanka/app/rankings/directory-grid.tsx",
+  "old": "<button type=\"button\" onClick={clear}>Clear filters</button>",
+  "new": "<button aria-label=\"Clear search filters\" type=\"button\" onClick={clear}>Clear filters</button>",
+  "reason": "Add missing aria-label to the button element for better accessibility"
+}
