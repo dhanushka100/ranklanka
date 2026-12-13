@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '15 3 * * 3'
+concurrency:
+  group: ranklanka-ai-editorial
+  cancel-in-progress: false
 permissions:
   contents: write
   pull-requests: write
@@ -16,10 +19,11 @@ jobs:
           persist-credentials: false
       - name: Draft a data-only evergreen guide
         env:
+          GH_TOKEN: ${{ github.token }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 - <<'PY'
-          import json,os,re,urllib.request
+          import json,os,re,subprocess,urllib.request
           from pathlib import Path
           source=Path('ranklanka/content/ai-guides.json')
           guides=json.loads(source.read_text(encoding='utf-8'))
@@ -34,6 +38,15 @@ jobs:
               ('choosing-useful-youtube-metrics','Choosing useful public metrics for creator research')
           ]
           existing={g['slug'] for g in guides}
+          # Pending review proposals also reserve their topic. Fail closed if GitHub is unavailable.
+          pages=subprocess.check_output(['gh','api','--paginate','--slurp',
+              'repos/'+os.environ['GITHUB_REPOSITORY']+'/pulls?state=open&base=main&per_page=100'],text=True)
+          for page in json.loads(pages):
+              for pr in page:
+                  if pr['head']['ref'].startswith('ai-guide/'):
+                      match=re.fullmatch(r'AI editorial guide: ([a-z0-9-]+)',pr['title'])
+                      if match:
+                          existing.add(match.group(1))
           selected=next(((slug,topic) for slug,topic in topics if slug not in existing),None)
           if not selected:
               print('All planned guides have been proposed; nothing to create.')
