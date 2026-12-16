@@ -110,5 +110,26 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "reading-youtube-video-counts",
+    "title": "Interpreting YouTube Video Totals on RankLanka",
+    "summary": "An educational guide on how to evaluate YouTube video count metrics within the RankLanka creator index, emphasizing context and data limitations.",
+    "sections": [
+      {
+        "heading": "Understanding Baseline Video Counts",
+        "paragraphs": [
+          "Video totals represent the cumulative number of public uploads published by a channel over its entire lifespan. This metric simply reflects publishing frequency and volume rather than inherent content quality, audience engagement, or financial success.",
+          "When analyzing this metric, observers should note that a high video total does not automatically correlate with a large subscriber base or high viewership. Conversely, channels with very few uploads can sometimes achieve substantial reach through a small number of viral or highly produced videos."
+        ]
+      },
+      {
+        "heading": "Limitations and Contextual Uncertainty",
+        "paragraphs": [
+          "Raw video counts do not account for content that has been deleted, made private, or archived by the creator over time. Consequently, historical comparisons between channels can sometimes lack precision due to these unlisted or removed uploads.",
+          "Index users should evaluate video totals alongside other performance indicators rather than in isolation. Without considering factors like publishing consistency, content category, and audience retention, raw upload numbers offer an incomplete picture of a creator's overall digital footprint."
+        ]
+      }
+    ]
   }
 ]
