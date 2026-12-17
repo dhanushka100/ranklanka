@@ -25,4 +25,5 @@ jobs:
       - run: npm run check:observed
       - run: npm run test:youtube-urls
       - run: npm run test:youtube-fetch-cache
+      - run: npm run test:supabase-errors
       - run: npm run build

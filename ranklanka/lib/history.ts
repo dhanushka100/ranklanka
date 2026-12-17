@@ -1,3 +1,4 @@
+import {logSupabaseWriteFailure} from './supabase-write-failure';
 import type {Creator} from './youtube';
 import {supabaseApiHeaders} from './supabase-headers';
 
@@ -72,7 +73,7 @@ export async function saveDailySnapshots(rows:Creator[]):Promise<{state:'saved'|
       signal:AbortSignal.timeout(10000)
     });
     if(!result.ok){
-      console.error('RankLanka snapshot write failed with status',result.status);
+      logSupabaseWriteFailure('daily_snapshots',result.status);
       return {state:'error',count:0};
     }
     return {state:'saved',count:payload.length};
