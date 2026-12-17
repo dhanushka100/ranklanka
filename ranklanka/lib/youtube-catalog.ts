@@ -1,6 +1,6 @@
+import {logSupabaseWriteFailure} from './supabase-write-failure';
 import type {Creator} from './youtube';
 import {supabaseApiHeaders} from './supabase-headers';
-import {logSupabaseWriteFailure} from './supabase-write-failure';
 
 /**
  * Keep this catalog separate from dated snapshots: cache entries are *not*

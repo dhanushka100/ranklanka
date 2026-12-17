@@ -26,19 +26,29 @@ export async function POST(req:Request){
     if(!req.headers.get('content-type')?.includes('application/json'))return Response.json({message:'Expected JSON.'},{status:415});
     const size=Number(req.headers.get('content-length'));
     if(Number.isFinite(size)&&size>8192)return Response.json({message:'Submission too large.'},{status:413});
-    const raw=await req.text();
-    if(raw.length>8192)return Response.json({message:'Submission too large.'},{status:413});
-    // Distinguish malformed visitor JSON (400) from an unexpected upstream
-    // failure (503), so operational outages are not reported as user errors.
-    let x:Record<string,unknown>;
-    try {
-      const parsed:unknown=JSON.parse(raw);
-      if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))
-        return Response.json({message:'Invalid submission.'},{status:400});
-      x=parsed as Record<string,unknown>;
-    }catch{
+    // Enforce the byte limit even for chunked requests or missing Content-Length.
+    const reader=req.body?.getReader();
+    if(!reader)return Response.json({message:'Invalid submission.'},{status:400});
+    const decoder=new TextDecoder();
+    let raw='', bytes=0;
+    try{
+      while(true){
+        const {done,value}=await reader.read();
+        if(done)break;
+        bytes+=value.byteLength;
+        if(bytes>8192){
+          await reader.cancel().catch(()=>{});
+          return Response.json({message:'Submission too large.'},{status:413});
+        }
+        raw+=decoder.decode(value,{stream:true});
+      }
+      raw+=decoder.decode();
+    }finally{reader.releaseLock();}
+    let x;
+    try{x=JSON.parse(raw);}catch{
       return Response.json({message:'Invalid JSON.'},{status:400});
     }
+    if(!x||typeof x!=='object'||Array.isArray(x))return Response.json({message:'Invalid submission.'},{status:400});
     // A hidden field discourages simple automated submissions; it is not a replacement for rate limiting.
     if(x.website)return Response.json({message:'Received for review.'},{status:202});
     if(typeof x.name!=='string'||!x.name.trim()||x.name.length>120||
@@ -88,12 +98,13 @@ export async function POST(req:Request){
         body:JSON.stringify(listing),
         signal:AbortSignal.timeout(8000)
       });
-      if(!response.ok)return Response.json({message:'Submission service is unavailable. Please try again later.'},{status:502});
+      if(!response.ok){
+        logSupabaseWriteFailure('legacy_submission',response.status);
+        return Response.json({message:'Submission service is unavailable. Please try again later.'},{status:502});
+      }
     }
     return Response.json({message:'Submitted for moderation. This does not guarantee publication.'},{status:201});
   }catch{
-    // Do not leak input, secrets or upstream response details to logs.
-    console.error('RankLanka submission encountered an unexpected operational failure');
-    return Response.json({message:'Submission service is temporarily unavailable.'},{status:503});
+    return Response.json({message:'Submission service is currently unavailable.'},{status:503});
   }
 }

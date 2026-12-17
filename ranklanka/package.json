@@ -10,6 +10,7 @@
     "test:youtube-urls": "node --experimental-strip-types scripts/test-youtube-urls.mjs",
     "check:guides": "node scripts/validate-guides.mjs",
     "check:observed": "node scripts/check-observed-channels.mjs",
+    "test:youtube-fetch-cache": "node --experimental-strip-types scripts/test-youtube-fetch-cache.mjs",
     "test:supabase-errors": "node --experimental-strip-types scripts/test-supabase-write-failure.mjs"
   },
   "dependencies": {

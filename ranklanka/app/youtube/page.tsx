@@ -26,7 +26,15 @@ export default async function Page(){
       name:'Sri Lankan YouTube channels ranked by public subscribers',
       description:'A limited discovery index of Sri Lankan YouTube channels ordered by public subscriber counts, not a complete national ranking.',
       url:SITE_URL+'/youtube',
-      isPartOf:{'@id':SITE_URL+'/#website'}}
+      isPartOf:{'@id':SITE_URL+'/#website'},
+      ...(featured.length?{mainEntity:{'@id':SITE_URL+'/youtube#featured'}}:{})},
+    ...(featured.length?[{'@context':'https://schema.org','@type':'ItemList',
+      '@id':SITE_URL+'/youtube#featured',
+      name:'Leading subscribed channels in our tracked sample',
+      description:'Ordered list of leading channels in the discovered sample; positions are not verified national ranks.',
+      itemListOrder:'https://schema.org/ItemListOrderDescending',
+      numberOfItems:featured.length,
+      itemListElement:featured.map((row,index)=>({'@type':'ListItem',position:index+1,name:row.name,url:SITE_URL+'/youtube/'+row.id}))}]:[])
   ];
   return <div>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:structuredData(schema)}}/>
