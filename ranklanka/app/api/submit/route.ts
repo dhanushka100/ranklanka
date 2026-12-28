@@ -2,6 +2,7 @@ import {isIP} from 'node:net';
 import {createHmac} from 'node:crypto';
 import {categories} from '../../../lib/categories';
 import {supabaseApiHeaders} from '../../../lib/supabase-headers';
+import {submissionConfigReady} from '../../../lib/submission-config';
 import {parseYouTubeProfile} from '../../../lib/youtube-profile-url';
 
 function isPublicHttpsUrl(raw:string):boolean {
@@ -20,7 +21,7 @@ export async function POST(req:Request){
   const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const privilegedKey=process.env.SUPABASE_SERVICE_ROLE_KEY;
   const secureMode=process.env.SUBMISSION_RATE_LIMIT_ENABLED==='true';
-  if(!base||!key||(secureMode&&!privilegedKey))return Response.json({message:'Submissions are currently unavailable.'},{status:503});
+  if(!submissionConfigReady({base,publicKey:key,privilegedKey,secureMode}))return Response.json({message:'Submissions are currently unavailable.'},{status:503});
   try{
     if(!req.headers.get('content-type')?.includes('application/json'))return Response.json({message:'Expected JSON.'},{status:415});
     const size=Number(req.headers.get('content-length'));
@@ -93,7 +94,7 @@ export async function POST(req:Request){
       const url=new URL('/rest/v1/listings',base);
       const response=await fetch(url,{
         method:'POST',
-        headers:{...supabaseApiHeaders(key),'Content-Type':'application/json'},
+        headers:{...supabaseApiHeaders(key!),'Content-Type':'application/json'},
         body:JSON.stringify(listing),
         signal:AbortSignal.timeout(8000)
       });
