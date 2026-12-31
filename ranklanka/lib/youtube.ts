@@ -92,7 +92,7 @@ function toCreator(channel:any):Creator{
  * cannot consume the daily search quota. Old catalog values are explicitly
  * marked stale if the API fails; no missing values are fabricated.
  */
-export async function creators(options:{discover?:boolean}={}):Promise<{rows:Creator[];status:string}>{
+export async function creators(options:{discover?:boolean}={}):Promise<{rows:Creator[];status:string;requestedCount:number}>{
   const cached=await cachedCreators();
   const key=process.env.YOUTUBE_API_KEY;
   const seeds=[...new Set(
@@ -103,7 +103,8 @@ export async function creators(options:{discover?:boolean}={}):Promise<{rows:Cre
       rows:cached.sort((a,b)=>(b.subscribers??-1)-(a.subscribers??-1)||a.id.localeCompare(b.id)),
       status:cached.length
         ?'YouTube API unavailable. Showing stored observations with individual last-verified dates; values are not current.'
-        :'Awaiting API configuration.'
+        :'Awaiting API configuration.',
+      requestedCount:0
     };
   }
 
@@ -163,6 +164,7 @@ export async function creators(options:{discover?:boolean}={}):Promise<{rows:Cre
   }
   return {
     rows:rows.sort((a,b)=>(b.subscribers??-1)-(a.subscribers??-1)||a.id.localeCompare(b.id)),
+    requestedCount:ids.length,
     status:'YouTube Data API · verified tracked sample; search discovery only in daily cron, '+
       'statistics cached for up to one hour. Previously observed URLs are rechecked against official Sri Lanka channel metadata. Not a nationwide census.'+
       (staleCount?' '+staleCount+' channel(s) show older last-verified statistics (clearly marked).':'')+
