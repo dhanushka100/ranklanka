@@ -13,12 +13,12 @@ export async function GET(request:Request){
   }
   try{
     // Expensive channel searches run only in the authenticated scheduled job.
-    const {rows,status}=await creators({discover:true});
+    const {rows,status,requestedCount}=await creators({discover:true});
     // Never record a previously cached value as today's observation.
     const fresh=rows.filter(row=>!row.cachedAt);
-    const collection=summarizeCronCollection(rows.length,fresh.length,
+    const collection=summarizeCronCollection(requestedCount,rows.length,fresh.length,
       status.includes('Some lookups failed'));
-    if(collection.cachedFallbackExcluded>0||collection.incomplete){
+    if(collection.cachedFallbackExcluded>0||collection.incomplete||collection.missingFromApi>0){
       // Counts and a boolean only: no channel names, IDs, tokens or API payloads.
       console.warn('RankLanka cron partial collection:',collection);
     }
