@@ -1,0 +1,6 @@
+{
+  "path": "ranklanka/app/youtube/[id]/share.tsx",
+  "old": "<button onClick={()=>window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url()),'_blank','noopener,noreferrer')}>Facebook</button>",
+  "new": "<button aria-label=\"Share to Facebook\" onClick={()=>window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url()),'_blank','noopener,noreferrer')}>Facebook</button>",
+  "reason": "Add aria-label to share button for better screen reader accessibility"
+}
