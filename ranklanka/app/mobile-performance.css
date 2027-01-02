@@ -1,0 +1,8 @@
+/* Keep the sticky navigation opaque on narrow screens to avoid
+   repeated backdrop-filter compositing during scroll on mobile devices. */
+@media (max-width: 650px) {
+  header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
